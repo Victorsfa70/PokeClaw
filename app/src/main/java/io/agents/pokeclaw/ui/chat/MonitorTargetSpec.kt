@@ -51,7 +51,7 @@ object MonitorTargetParser {
             "acompanhar", "acompanhe", "acompanha", "vigiar", "vigie", "vigia",
             "watching", "watch", "messages", "message", "mensagens", "mensagem",
             "please", "can you", "help me", "start", "enable", "begin",
-            "minhas", "minha", "meus", "meu", "para", "pra", "from", "for", "de", "do", "da", "ao", "aos"
+            "minhas", "minha", "meus", "meu"
         )
         for (word in removeWords.sortedByDescending { it.length }) {
             cleaned = cleaned.replace(Regex("""\b${Regex.escape(word)}\b""", RegexOption.IGNORE_CASE), " ")
@@ -59,6 +59,7 @@ object MonitorTargetParser {
         return cleaned
             .replace(Regex("[,;:]+"), " ")
             .replace(Regex("\\s+"), " ")
+            .replace(Regex("""(?i)^\s*(?:(?:para|pra|from|for|de|do|da|ao|aos|minhas|minha|meus|meu|a|o|as|os|um|uma)\s+)+"""), "")
             .trim(' ', '.', '!', '?', ':', ';')
     }
 }
