@@ -13,6 +13,7 @@ import androidx.activity.ComponentActivity
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.snapshots.SnapshotStateList
 import io.agents.pokeclaw.AppCapabilityCoordinator
+import io.agents.pokeclaw.R
 import io.agents.pokeclaw.AppViewModel
 import io.agents.pokeclaw.ServiceBindingState
 import io.agents.pokeclaw.TaskEvent
@@ -235,7 +236,7 @@ class TaskFlowController(
         val target = MonitorTargetParser.fromTaskText(text)
         if (target == null) {
             addUser(text)
-            addSystem("Could not figure out who to monitor. Try: \"Monitor Mom on WhatsApp\"")
+            addSystem(activity.getString(R.string.monitor_target_missing))
             return
         }
 
@@ -254,11 +255,11 @@ class TaskFlowController(
         if (missing.isNotEmpty()) {
             Toast.makeText(
                 activity,
-                "Enable ${missing.joinToString(" & ") { it.label }} in Settings first",
+                activity.getString(R.string.monitor_enable_permissions, missing.joinToString(", ") { it.label }),
                 Toast.LENGTH_LONG
             ).show()
             openSettings()
-            onTaskTerminal?.invoke(TaskEvent.Failed("Missing required permissions for monitoring."))
+            onTaskTerminal?.invoke(TaskEvent.Failed(activity.getString(R.string.monitor_missing_permissions)))
             return
         }
 
@@ -266,7 +267,7 @@ class TaskFlowController(
         val app = target.app
         uiState.isAwaitingReply.value = false
         uiState.isTaskRunning.value = false
-        addSystem("Setting up auto-reply for $contact on $app...")
+        addSystem(activity.getString(R.string.monitor_setup, contact, app))
 
         val autoReplyManager = AutoReplyManager.getInstance()
         autoReplyManager.addTarget(contact, app)
@@ -276,7 +277,7 @@ class TaskFlowController(
         Handler(Looper.getMainLooper()).postDelayed({
             uiState.isAwaitingReply.value = false
             uiState.isTaskRunning.value = false
-            addSystem("✓ Auto-reply is now active for ${target.displayLabel}.\nMonitoring in background — you can stop anytime from the bar above.")
+            addSystem(activity.getString(R.string.monitor_active, target.displayLabel))
             XLog.i(TAG, "startMonitor: monitor active, staying in PokeClaw")
         }, 1500)
     }
@@ -446,9 +447,18 @@ class TaskFlowController(
         val mentionsMonitor = lower.contains("monitor") ||
             lower.contains("auto-reply") ||
             lower.contains("auto reply") ||
-            lower.contains("autoreply")
-        val looksLikeWatchMessages = lower.contains("watch") &&
-            (lower.contains("message") || lower.contains("messages") || lower.contains("reply"))
+            lower.contains("autoreply") ||
+            lower.contains("monitorar") ||
+            lower.contains("monitore") ||
+            lower.contains("monitoramento") ||
+            lower.contains("acompanhar") ||
+            lower.contains("acompanhe") ||
+            lower.contains("vigiar") ||
+            lower.contains("vigie") ||
+            lower.contains("resposta automática") ||
+            lower.contains("resposta automatica")
+        val looksLikeWatchMessages = (lower.contains("watch") || lower.contains("acompanhar") || lower.contains("monitorar")) &&
+            (lower.contains("message") || lower.contains("messages") || lower.contains("mensagem") || lower.contains("mensagens") || lower.contains("reply") || lower.contains("resposta"))
         return mentionsMonitor || looksLikeWatchMessages
     }
 }
