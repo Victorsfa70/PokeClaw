@@ -246,13 +246,13 @@ class SettingsActivity : BaseActivity() {
             showDivider = true
         ).apply {
             setTrailingText(
-                if (AppCapabilityCoordinator.isNotificationPermissionGranted(this@SettingsActivity)) "Enabled" else "Disabled"
+                if (AppCapabilityCoordinator.isNotificationPermissionGranted(this@SettingsActivity)) getString(R.string.ui_enabled) else getString(R.string.ui_disabled)
             )
         }
 
         permNotifAccess = permissionsGroup.addMenuItem(
             leadingIcon = R.drawable.ic_notification,
-            title = "Notification Access",
+            title = getString(R.string.settings_notification_access),
             onClick = {
                 AppCapabilityCoordinator.openSystemSettings(this, AppRequirement.NOTIFICATION_ACCESS)
             },
@@ -343,7 +343,7 @@ class SettingsActivity : BaseActivity() {
         // Task Budget (inline in model group)
         modelGroup.addMenuItem(
             leadingIcon = android.R.drawable.ic_menu_recent_history,
-            title = "Task Budget",
+            title = getString(R.string.settings_task_budget),
             onClick = { showBudgetDialog() },
             showDivider = true
         ).apply {
@@ -559,25 +559,17 @@ class SettingsActivity : BaseActivity() {
         ) { report ->
             AlertDialog.show(
                 context = this@SettingsActivity,
-                title = "Bug report ready",
-                message = """
-                    ${report.name} is ready.
-
-                    Open GitHub Issue to file the bug now.
-                    If your browser or GitHub app makes attachment upload awkward, tap Share ZIP instead and send the report manually.
-                """.trimIndent(),
-                actionTitle = "Open GitHub Issue",
-                cancelTitle = "Share ZIP",
+                title = getString(R.string.settings_bug_report_ready),
+                message = getString(R.string.settings_bug_report_ready_message, report.name),
+                actionTitle = getString(R.string.settings_open_github_issue),
+                cancelTitle = getString(R.string.settings_share_zip),
                 onAction = { openGitHubIssue(report) },
                 onCancel = {
                     shareReportFile(
                         report = report,
-                        chooserTitle = "Share bug report ZIP",
-                        subject = "PokeClaw bug report ${io.agents.pokeclaw.BuildConfig.VERSION_NAME}",
-                        body = """
-                            Attach this ZIP to your GitHub issue:
-                            https://github.com/agents-io/PokeClaw/issues/new
-                        """.trimIndent()
+                        chooserTitle = getString(R.string.settings_share_bug_report_zip),
+                        subject = getString(R.string.settings_bug_report_subject, io.agents.pokeclaw.BuildConfig.VERSION_NAME),
+                        body = getString(R.string.settings_bug_report_body)
                     )
                 }
             )
@@ -586,7 +578,7 @@ class SettingsActivity : BaseActivity() {
 
     private fun shareDebugReport() {
         buildSupportBundle(
-            preparingToast = "Preparing debug report…",
+            preparingToast = getString(R.string.settings_prepare_debug_report),
         ) { report ->
             shareReportFile(
                 report = report,
@@ -792,12 +784,12 @@ class SettingsActivity : BaseActivity() {
         }
 
         val tokenLabel = android.widget.TextView(this).apply {
-            text = "Max tokens per task"
+            text = getString(R.string.settings_max_tokens_per_task)
             setTextColor(getColor(R.color.colorTextPrimary))
         }
         layout.addView(tokenLabel)
 
-        val tokenOptions = arrayOf("Unlimited", "10K", "50K", "100K", "200K", "250K", "500K")
+        val tokenOptions = arrayOf(getString(R.string.settings_unlimited), "10K", "50K", "100K", "200K", "250K", "500K")
         val tokenValues = arrayOf<Int?>(null, 10_000, 50_000, 100_000, 200_000, 250_000, 500_000)
         val selectedTokenIndex = when (currentTokens) {
             null -> 0
@@ -815,7 +807,7 @@ class SettingsActivity : BaseActivity() {
         layout.addView(tokenSpinner)
 
         val costLabel = android.widget.TextView(this).apply {
-            text = "\nMax cost per task (USD)"
+            text = "\n" + getString(R.string.settings_max_cost_per_task_usd)
             setTextColor(getColor(R.color.colorTextPrimary))
         }
         layout.addView(costLabel)
