@@ -16,8 +16,8 @@ import java.util.Base64
  * Settings before any request is executed.
  */
 object ExternalAutomationContract {
-    const val ACTION_RUN_TASK = "io.agents.pokeclaw.RUN_TASK"
-    const val ACTION_RUN_CHAT = "io.agents.pokeclaw.RUN_CHAT"
+    const val ACTION_RUN_TASK = "io.github.victorsfa70.pokeclawbr.RUN_TASK"
+    const val ACTION_RUN_CHAT = "io.github.victorsfa70.pokeclawbr.RUN_CHAT"
 
     const val EXTRA_TASK = "task"
     const val EXTRA_CHAT = "chat"
