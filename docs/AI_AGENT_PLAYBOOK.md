@@ -100,7 +100,7 @@ PokeClaw is already configured correctly; other side-projects may not be. See `~
 
 `.github/workflows/emulator-matrix.yml` for Android emulator smoke tests:
 
-- **Component name**: launch via `io.agents.pokeclaw/.ui.splash.SplashActivity` (not `com.apk.claw.android...` which is a pre-rename stale name).
+- **Component name**: launch via `io.github.victorsfa70.pokeclawbr/io.agents.pokeclaw.ui.splash.SplashActivity` (not `com.apk.claw.android...` which is a pre-rename stale name).
 - **APK artifact path**: `actions/upload-artifact@v4` with a path-glob preserves directory structure. The `.apk` may be at `apk/app/build/outputs/apk/debug/PokeClaw_*.apk` not `apk/*.apk`. Always use `find apk -type f -name '*.apk'` not assume a flat layout.
 
 ### 9. Component names changed during repo rename
