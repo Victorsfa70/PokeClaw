@@ -358,4 +358,7 @@
     <string name="chat_switch_model_cd">Switch model</string>
     <string name="chat_toggle_cd">Toggle</string>
     <string name="chat_example_contact">e.g. Mom, +1 555 123 4567</string>
+    <string name="settings_telegram_bot">Telegram Bot</string>
+    <string name="settings_web_dashboard">Web Dashboard</string>
+    <string name="settings_built_by">Built by</string>
 </resources>
