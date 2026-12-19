@@ -375,4 +375,6 @@
     <string name="settings_max_tokens_per_task">Máximo de tokens por tarefa</string>
     <string name="settings_unlimited">Ilimitado</string>
     <string name="settings_max_cost_per_task_usd">Custo máximo por tarefa (USD)</string>
+    <string name="settings_debug_report_subject">Relatório de diagnóstico do PokeClaw BR %1$s</string>
+    <string name="settings_debug_report_body">Anexe este relatório de diagnóstico ao relatar um problema no PokeClaw BR.</string>
 </resources>
