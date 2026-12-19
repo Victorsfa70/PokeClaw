@@ -378,4 +378,9 @@
     <string name="settings_debug_report_subject">Relatório de diagnóstico do PokeClaw BR %1$s</string>
     <string name="settings_debug_report_body">Anexe este relatório de diagnóstico ao relatar um problema no PokeClaw BR.</string>
     <string name="chat_quick_task_templates">Modelos de tarefas rápidas</string>
+    <string name="settings_language">Idioma</string>
+    <string name="settings_language_dialog_title">Idioma do aplicativo</string>
+    <string name="settings_language_pt_br">Português (Brasil)</string>
+    <string name="settings_language_en">Inglês</string>
+    <string name="settings_language_system">Idioma do sistema</string>
 </resources>
