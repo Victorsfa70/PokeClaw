@@ -359,4 +359,7 @@
     <string name="chat_switch_model_cd">Trocar modelo</string>
     <string name="chat_toggle_cd">Alternar</string>
     <string name="chat_example_contact">Ex.: Mãe, +55 11 99999-9999</string>
+    <string name="settings_telegram_bot">Bot do Telegram</string>
+    <string name="settings_web_dashboard">Painel web</string>
+    <string name="settings_built_by">Desenvolvido por</string>
 </resources>
