@@ -12,6 +12,8 @@ import android.os.Handler
 import android.os.Looper
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AppCompatDelegate
+import androidx.core.os.LocaleListCompat
 import androidx.core.content.FileProvider
 import androidx.core.net.toUri
 import androidx.lifecycle.Lifecycle
@@ -62,6 +64,7 @@ class SettingsActivity : BaseActivity() {
     private var externalAutomationItem: io.agents.pokeclaw.widget.MenuItem? = null
     private var globalPromptItem: io.agents.pokeclaw.widget.MenuItem? = null
     private var customModelUrlItem: io.agents.pokeclaw.widget.MenuItem? = null
+    private var languageItem: io.agents.pokeclaw.widget.MenuItem? = null
 
     private val viewModel by lazy {
         ViewModelProvider(this)[SettingsViewModel::class.java]
@@ -108,6 +111,7 @@ class SettingsActivity : BaseActivity() {
     override fun onResume() {
         super.onResume()
         refreshSettings()
+        refreshLanguageStatus()
         refreshPermissions()
         refreshExternalAutomation()
         handler.removeCallbacks(permPoller)
@@ -117,6 +121,50 @@ class SettingsActivity : BaseActivity() {
     override fun onPause() {
         super.onPause()
         handler.removeCallbacks(permPoller)
+    }
+
+    private fun currentLanguageLabel(): String {
+        val tag = AppCompatDelegate.getApplicationLocales().toLanguageTags()
+        return when {
+            tag.startsWith("pt-BR", ignoreCase = true) -> getString(R.string.settings_language_pt_br)
+            tag.startsWith("en", ignoreCase = true) -> getString(R.string.settings_language_en)
+            else -> getString(R.string.settings_language_system)
+        }
+    }
+
+    private fun refreshLanguageStatus() {
+        languageItem?.setTrailingText(currentLanguageLabel())
+    }
+
+    private fun showLanguageDialog() {
+        val currentTag = AppCompatDelegate.getApplicationLocales().toLanguageTags()
+        val selectedIndex = when {
+            currentTag.startsWith("pt-BR", ignoreCase = true) -> 0
+            currentTag.startsWith("en", ignoreCase = true) -> 1
+            else -> 2
+        }
+        val labels = arrayOf(
+            getString(R.string.settings_language_pt_br),
+            getString(R.string.settings_language_en),
+            getString(R.string.settings_language_system)
+        )
+        val tags = arrayOf("pt-BR", "en", "")
+        android.app.AlertDialog.Builder(this)
+            .setTitle(getString(R.string.settings_language_dialog_title))
+            .setSingleChoiceItems(labels, selectedIndex) { dialog, which ->
+                dialog.dismiss()
+                getSharedPreferences("pokeclaw_br_settings", MODE_PRIVATE)
+                    .edit()
+                    .putBoolean("language_initialized", true)
+                    .apply()
+                val tag = tags[which]
+                AppCompatDelegate.setApplicationLocales(
+                    if (tag.isBlank()) LocaleListCompat.getEmptyLocaleList()
+                    else LocaleListCompat.forLanguageTags(tag)
+                )
+            }
+            .setNegativeButton(getString(R.string.ui_cancel), null)
+            .show()
     }
 
     private fun refreshPermissions() {
@@ -439,6 +487,15 @@ class SettingsActivity : BaseActivity() {
             val themeId = KVUtils.getString("THEME_ID", "abyss_dark")
             val label = themeId.replace("_", " ").replaceFirstChar { it.uppercase() }
             setTrailingText(label)
+        }
+
+        languageItem = appearanceGroup.addMenuItem(
+            leadingIcon = android.R.drawable.ic_menu_manage,
+            title = getString(R.string.settings_language),
+            onClick = { showLanguageDialog() },
+            showDivider = false
+        ).apply {
+            setTrailingText(currentLanguageLabel())
         }
 
         // Tools
