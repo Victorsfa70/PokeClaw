@@ -423,7 +423,7 @@ private fun ChatTopBar(
             },
             navigationIcon = {
                 IconButton(onClick = onMenuClick) {
-                    Icon(Icons.Default.Menu, contentDescription = "Menu")
+                    Icon(Icons.Default.Menu, contentDescription = stringResource(R.string.chat_menu_cd))
                 }
             },
             actions = {
@@ -456,7 +456,7 @@ private fun ChatTopBar(
                     )
                 }
                 IconButton(onClick = onSettings) {
-                    Icon(Icons.Default.Settings, contentDescription = "Settings")
+                    Icon(Icons.Default.Settings, contentDescription = stringResource(R.string.chat_settings_cd))
                 }
             },
             colors = TopAppBarDefaults.topAppBarColors(
@@ -485,7 +485,7 @@ private fun ChatTopBar(
             Spacer(Modifier.width(4.dp))
             Icon(
                 Icons.Default.UnfoldMore,
-                contentDescription = "Switch model",
+                contentDescription = stringResource(R.string.chat_switch_model_cd),
                 tint = colors.textTertiary,
                 modifier = Modifier.size(12.dp),
             )
@@ -1459,7 +1459,7 @@ private fun QuickTasksPanel(
         ) {
             Icon(
                 if (expanded) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown,
-                contentDescription = "Toggle",
+                contentDescription = stringResource(R.string.chat_toggle_cd),
                 tint = colors.accent,
                 modifier = Modifier.size(12.dp),
             )
@@ -2141,7 +2141,7 @@ private fun MonitorDialog(
                                 .padding(horizontal = 10.dp, vertical = 8.dp),
                             ) {
                                 if (contact.isEmpty()) {
-                                    Text("e.g. Mom, +1 555 123 4567", fontSize = 12.sp, color = colors.textTertiary)
+                                    Text(stringResource(R.string.chat_example_contact), fontSize = 12.sp, color = colors.textTertiary)
                                 }
                                 innerTextField()
                             }
