@@ -9,8 +9,6 @@ triggers:
   - "abrir"
   - "abra"
   - "ir para"
-  - "verificar"
-  - "conferir"
   - "navegar"
 ---
 
