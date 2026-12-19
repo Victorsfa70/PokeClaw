@@ -362,4 +362,5 @@
     <string name="settings_telegram_bot">Bot do Telegram</string>
     <string name="settings_web_dashboard">Painel web</string>
     <string name="settings_built_by">Desenvolvido por</string>
+    <string name="chat_no_model_loaded">Nenhum modelo carregado</string>
 </resources>
