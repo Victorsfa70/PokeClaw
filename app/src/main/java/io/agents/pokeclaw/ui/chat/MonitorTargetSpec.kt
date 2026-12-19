@@ -32,7 +32,7 @@ object MonitorTargetParser {
             Regex("""\btelegram\b""").containsMatchIn(lower) -> "Telegram"
             Regex("""\bwe\s*chat\b""").containsMatchIn(lower) -> "WeChat"
             Regex("""\bline\b""").containsMatchIn(lower) -> "LINE"
-            Regex("""\b(mensagens?|google messages|sms)\b""").containsMatchIn(lower) -> "Messages"
+            Regex("""\b(mensagens?|messages|google messages|sms)\b""").containsMatchIn(lower) -> "Messages"
             else -> "WhatsApp"
         }
     }
@@ -54,7 +54,7 @@ object MonitorTargetParser {
             "minhas", "minha", "meus", "meu", "para", "pra", "from", "for", "de", "do", "da", "ao", "aos"
         )
         for (word in removeWords.sortedByDescending { it.length }) {
-            cleaned = cleaned.replace(Regex(Regex.escape(word), RegexOption.IGNORE_CASE), " ")
+            cleaned = cleaned.replace(Regex("""\b${Regex.escape(word)}\b""", RegexOption.IGNORE_CASE), " ")
         }
         return cleaned
             .replace(Regex("[,;:]+"), " ")
