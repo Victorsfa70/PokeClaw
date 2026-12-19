@@ -376,4 +376,5 @@
     <string name="settings_max_cost_per_task_usd">Max cost per task (USD)</string>
     <string name="settings_debug_report_subject">PokeClaw BR debug report %1$s</string>
     <string name="settings_debug_report_body">Attach this debug report when reporting a PokeClaw BR issue.</string>
+    <string name="chat_quick_task_templates">Quick Task Templates</string>
 </resources>
