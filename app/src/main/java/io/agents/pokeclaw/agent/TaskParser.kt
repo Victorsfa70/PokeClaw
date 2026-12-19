@@ -36,8 +36,8 @@ object TaskParser {
         val lower = task.lowercase().trim()
 
         return matchCall(lower, task)
-            ?: matchSendMessage(lower, task)
             ?: matchSms(lower, task)
+            ?: matchSendMessage(lower, task)
             ?: matchAlarm(lower, task)
             ?: matchTimer(lower, task)
             ?: matchScreenshot(lower)
@@ -63,7 +63,7 @@ object TaskParser {
             ParseResult(
                 action = "call",
                 intent = Intent(Intent.ACTION_DIAL, Uri.parse("tel:$number")),
-                description = "Dialing $number"
+                description = "Ligando para $number"
             )
         } else {
             // Contact name — fall through to agent loop which can open Phone,
@@ -88,7 +88,7 @@ object TaskParser {
         if (message.isBlank() || contact.isBlank()) return null
         if (contact.contains("@")) return null
 
-        val contextual = setOf("that", "this", "it", "them", "above", "summary", "token", "isso", "aquilo", "acima", "resumo")
+        val contextual = setOf("that", "this", "it", "them", "above", "summary", "token", "isso", "aquilo", "acima", "resumo", "mensagem", "texto")
         val messageTokens = message.lowercase().split(Regex("\\s+")).filter { it.isNotBlank() }
         if (messageTokens.any { it in contextual }) return null
 
@@ -101,7 +101,7 @@ object TaskParser {
                 "message" to message,
                 "app" to app,
             ),
-            description = "Sending '$message' to $contact via $app"
+            description = "Enviando '$message' para $contact pelo $app"
         )
     }
 
@@ -129,13 +129,13 @@ object TaskParser {
             ParseResult(
                 action = "sms",
                 intent = Intent(Intent.ACTION_SENDTO, Uri.parse("smsto:$number")),
-                description = "Opening SMS to $number"
+                description = "Abrindo SMS para $number"
             )
         } else null
     }
 
     private val ALARM_PATTERN = Regex(
-        """(?:(?:set|create|definir|defina|criar|crie|colocar|coloque)\s+)?(?:an?\s+|um\s+)?(?:alarm|alarme|despertador|鬧鐘|叫醒|wake\s*(?:me\s*)?up)\s*(?:(?:at|for|às?|as|para|em)\s*)?(\d{1,2})[:\s]?(\d{2})?\s*(am|pm)?""",
+        """(?:(?:set|create|definir|defina|criar|crie|colocar|coloque)\s+)?(?:an?\s+|um\s+)?(?:alarm|alarme|despertador|鬧鐘|叫醒|wake\s*(?:me\s*)?up)\s*(?:(?:at|for|às?|as|para|em)\s*(?:as?\s+)?)?(\d{1,2})[:\s]?(\d{2})?\s*(am|pm)?""",
         RegexOption.IGNORE_CASE
     )
 
@@ -154,12 +154,12 @@ object TaskParser {
                 putExtra(AlarmClock.EXTRA_MINUTES, minute)
                 putExtra(AlarmClock.EXTRA_SKIP_UI, false)
             },
-            description = "Setting alarm for ${String.format("%02d:%02d", hour, minute)}"
+            description = "Definindo alarme para ${String.format("%02d:%02d", hour, minute)}"
         )
     }
 
     private val TIMER_PATTERN = Regex(
-        """(?:(?:set|start|definir|defina|iniciar|inicie|criar|crie)\s+)?(?:timer|temporizador|cronômetro|cronometro|contagem\s+regressiva|countdown|計時)\s*(?:(?:for|de|por|para)\s*)?(\d+)\s*(seconds?|secs?|minutes?|mins?|hours?|hrs?|segundos?|minutos?|horas?|s|m|h)""",
+        """(?:(?:set|start|definir|defina|iniciar|inicie|criar|crie)\s+)?(?:timer|temporizador|cronômetro|cronometro|contagem\s+regressiva|countdown|計時)\s*(?:um\s+)?(?:(?:for|de|por|para)\s*)?(\d+)\s*(seconds?|secs?|minutes?|mins?|hours?|hrs?|segundos?|minutos?|horas?|s|m|h)""",
         RegexOption.IGNORE_CASE
     )
 
@@ -179,30 +179,30 @@ object TaskParser {
                 putExtra(AlarmClock.EXTRA_LENGTH, seconds)
                 putExtra(AlarmClock.EXTRA_SKIP_UI, false)
             },
-            description = "Setting timer for $amount ${match.groupValues[2]}"
+            description = "Definindo temporizador de $amount ${match.groupValues[2]}"
         )
     }
 
     private fun matchScreenshot(lower: String): ParseResult? {
         if (!lower.contains("screenshot") && !lower.contains("screencap") &&
             !lower.contains("captura de tela") && !lower.contains("capturar tela") &&
-            !lower.contains("tirar print") && lower != "print" &&
+            !lower.contains("tirar print") && !lower.contains("capturar a tela") && !lower.contains("print da tela") && lower != "print" &&
             !lower.contains("截圖") && !lower.contains("影相")) return null
         return ParseResult(
             action = "screenshot",
             intent = null,
             toolName = "take_screenshot",
             toolParams = emptyMap(),
-            description = "Taking a screenshot"
+            description = "Capturando a tela"
         )
     }
 
     private fun matchBackHome(lower: String): ParseResult? {
         return when {
             lower == "go back" || lower == "back" || lower == "voltar" || lower == "volte" || lower == "retornar" || lower == "返回" ->
-                ParseResult("back", null, "system_key", mapOf("key" to "back"), "Going back")
-            lower == "go home" || lower == "home" || lower == "início" || lower == "inicio" || lower == "tela inicial" || lower == "ir para o início" || lower == "ir para a tela inicial" || lower == "返回主頁" ->
-                ParseResult("home", null, "system_key", mapOf("key" to "home"), "Going home")
+                ParseResult("back", null, "system_key", mapOf("key" to "back"), "Voltando")
+            lower == "go home" || lower == "home" || lower == "início" || lower == "inicio" || lower == "tela inicial" || lower == "ir para o início" || lower == "ir para a tela inicial" || lower == "voltar para a tela inicial" || lower == "voltar para tela inicial" || lower == "返回主頁" ->
+                ParseResult("home", null, "system_key", mapOf("key" to "home"), "Indo para a tela inicial")
             else -> null
         }
     }
@@ -217,7 +217,7 @@ object TaskParser {
         return ParseResult(
             action = "open_url",
             intent = Intent(Intent.ACTION_VIEW, Uri.parse(url)),
-            description = "Opening $url"
+            description = "Abrindo $url"
         )
     }
 
@@ -258,7 +258,7 @@ object TaskParser {
                 return ParseResult(
                     action = "open_settings",
                     intent = Intent(action),
-                    description = "Opening $keyword settings"
+                    description = "Abrindo configurações de $keyword"
                 )
             }
         }
@@ -268,7 +268,7 @@ object TaskParser {
             return ParseResult(
                 action = "open_settings",
                 intent = Intent(android.provider.Settings.ACTION_SETTINGS),
-                description = "Opening Settings"
+                description = "Abrindo Configurações"
             )
         }
 
@@ -291,7 +291,7 @@ object TaskParser {
             intent = null,
             toolName = "open_app",
             toolParams = mapOf("app_name" to appName),
-            description = "Opening $appName"
+            description = "Abrindo $appName"
         )
     }
 }
