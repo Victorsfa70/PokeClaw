@@ -89,7 +89,7 @@
     <string name="wechat_media_voice">áudio</string>
     <string name="wechat_media_unknown">mídia</string>
     <string name="channel_config_saved">Configuração salva</string>
-    <string name="channel_config_lan_hint">💡 Ative "Configuração pela rede local" nas Configurações para configurar pelo navegador</string>
+    <string name="channel_config_lan_hint">💡 Ative \"Configuração pela rede local\" nas Configurações para configurar pelo navegador</string>
     <string name="channel_config_lan_hint_running">💡 Abra %s no navegador para configurar</string>
     <string name="channel_config_lan_copied">Endereço copiado</string>
 
@@ -122,7 +122,7 @@
 
     <!-- Janela flutuante -->
     <string name="floating_ai_label">IA</string>
-    <string name="floating_task_received">Recebido: "%s"</string>
+    <string name="floating_task_received">Recebido: \"%s\"</string>
 
     <!-- Notificação do serviço em primeiro plano -->
     <string name="notification_channel_name">Status do PokeClaw</string>
