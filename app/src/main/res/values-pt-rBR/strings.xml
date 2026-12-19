@@ -388,4 +388,6 @@
     <string name="monitor_missing_permissions">Faltam permissões necessárias para monitorar.</string>
     <string name="monitor_setup">Configurando resposta automática para %1$s no %2$s...</string>
     <string name="monitor_active">✓ Resposta automática ativada para %1$s.\nMonitoramento em segundo plano. Você pode parar quando quiser pela barra acima.</string>
+    <string name="monitor_local_mode_instruction">No modo local, o monitoramento é iniciado pelo cartão Segundo plano. Abra Segundo plano, escolha o aplicativo e o contato e toque em Iniciar monitoramento.</string>
+    <string name="monitor_status_active">✓ Resposta automática ativa para %1$s.\nMonitoramento em segundo plano. Pare pela barra acima.</string>
 </resources>
