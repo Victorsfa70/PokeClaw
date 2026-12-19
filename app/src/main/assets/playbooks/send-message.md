@@ -3,10 +3,11 @@ id: send_message
 name: Enviar mensagem
 triggers:
   - "send"
-  - "tell"
-  - "reply"
+  - "send to"
+  - "send a message"
+  - "reply to"
   - "message"
-  - "text"
+  - "message"
   - "enviar"
   - "envie"
   - "envia"
