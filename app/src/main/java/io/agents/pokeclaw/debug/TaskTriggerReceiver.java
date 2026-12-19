@@ -15,9 +15,9 @@ import io.agents.pokeclaw.utils.XLog;
  * Debug broadcast receiver to trigger tasks via ADB without manual UI interaction.
  *
  * Usage:
- *   adb shell am broadcast -a io.github.victorsfa70.pokeclawbr.TASK --es task "send hi to Mom on WhatsApp" -p io.agents.pokeclaw
- *   adb shell am broadcast -a io.github.victorsfa70.pokeclawbr.TASK --es chat "read my clipboard and explain what it says" -p io.agents.pokeclaw
- *   adb shell am broadcast -a io.github.victorsfa70.pokeclawbr.TASK --es chat_b64 "$(printf 'remember token abc123 and reply with only OK' | base64 -w0)" -p io.agents.pokeclaw
+ *   adb shell am broadcast -a io.github.victorsfa70.pokeclawbr.TASK --es task "send hi to Mom on WhatsApp" -p io.github.victorsfa70.pokeclawbr
+ *   adb shell am broadcast -a io.github.victorsfa70.pokeclawbr.TASK --es chat "read my clipboard and explain what it says" -p io.github.victorsfa70.pokeclawbr
+ *   adb shell am broadcast -a io.github.victorsfa70.pokeclawbr.TASK --es chat_b64 "$(printf 'remember token abc123 and reply with only OK' | base64 -w0)" -p io.github.victorsfa70.pokeclawbr
  *
  * Launches ComposeChatActivity with the matching extra — works even after reinstall.
  */
