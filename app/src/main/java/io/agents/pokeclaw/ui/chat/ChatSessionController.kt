@@ -47,7 +47,8 @@ class ChatSessionController(
 
     companion object {
         private const val TAG = "ChatSessionController"
-        private const val BASE_SYSTEM_PROMPT = "You are a helpful AI assistant on an Android phone."
+        private const val BASE_SYSTEM_PROMPT = """You are a helpful AI assistant on an Android phone.
+Always answer in Brazilian Portuguese (pt-BR) by default, using clear and natural language. If the user explicitly requests another language, follow that request for the current response. Preserve app names, technical identifiers, code, and exact UI labels when needed."""
     }
 
     private var engine: Engine? = null
@@ -560,8 +561,15 @@ class ChatSessionController(
     }
 
     private fun buildConversationConfig(systemPrompt: String? = null): ConversationConfig {
+        val requestedPrompt = systemPrompt ?: BASE_SYSTEM_PROMPT
+        val languageInstruction = "Always answer in Brazilian Portuguese (pt-BR) by default, unless the user explicitly requests another language."
+        val promptWithLanguage = if (requestedPrompt.contains(languageInstruction)) {
+            requestedPrompt
+        } else {
+            "$requestedPrompt\n\n$languageInstruction"
+        }
         val finalPrompt = io.agents.pokeclaw.agent.PromptUtils
-            .applyGlobalPrompt(systemPrompt ?: BASE_SYSTEM_PROMPT)
+            .applyGlobalPrompt(promptWithLanguage)
         return ConversationConfig(
             systemInstruction = Contents.of(finalPrompt),
             samplerConfig = SamplerConfig(topK = 64, topP = 0.95, temperature = 0.7)
