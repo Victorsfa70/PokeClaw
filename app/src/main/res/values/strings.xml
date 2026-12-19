@@ -336,7 +336,7 @@
     <string name="chat_settings">Settings</string>
     <string name="chat_experimental_workflows">Experimental — more workflows coming soon</string>
     <string name="chat_monitor_messages">Monitor Messages</string>
-    <string name="chat_auto_reply_background">Auto-reply to someone's messages in background</string>
+    <string name="chat_auto_reply_background">Auto-reply to someone\'s messages in background</string>
     <string name="chat_send_message">Send Message</string>
     <string name="chat_send_message_description">Send a message to someone via any messaging app</string>
     <string name="chat_send_message_smart_llm">With a smarter LLM, you can just type:</string>
