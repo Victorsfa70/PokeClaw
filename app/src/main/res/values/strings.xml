@@ -353,4 +353,9 @@
     <string name="chat_stop_all">Stop All</string>
     <string name="channel_config_bot_token">Bot Token</string>
     <string name="chat_image_upload_coming_soon">Image upload coming soon</string>
+    <string name="chat_menu_cd">Menu</string>
+    <string name="chat_settings_cd">Settings</string>
+    <string name="chat_switch_model_cd">Switch model</string>
+    <string name="chat_toggle_cd">Toggle</string>
+    <string name="chat_example_contact">e.g. Mom, +1 555 123 4567</string>
 </resources>
