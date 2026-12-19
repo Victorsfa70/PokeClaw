@@ -377,4 +377,5 @@
     <string name="settings_max_cost_per_task_usd">Custo máximo por tarefa (USD)</string>
     <string name="settings_debug_report_subject">Relatório de diagnóstico do PokeClaw BR %1$s</string>
     <string name="settings_debug_report_body">Anexe este relatório de diagnóstico ao relatar um problema no PokeClaw BR.</string>
+    <string name="chat_quick_task_templates">Modelos de tarefas rápidas</string>
 </resources>
