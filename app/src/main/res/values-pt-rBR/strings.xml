@@ -363,4 +363,16 @@
     <string name="settings_web_dashboard">Painel web</string>
     <string name="settings_built_by">Desenvolvido por</string>
     <string name="chat_no_model_loaded">Nenhum modelo carregado</string>
+    <string name="settings_notification_access">Acesso às notificações</string>
+    <string name="settings_bug_report_ready">Relatório de erro pronto</string>
+    <string name="settings_bug_report_ready_message">%1$s está pronto.\n\nAbra uma solicitação no GitHub para relatar o erro.\nSe o navegador ou o aplicativo do GitHub dificultar o envio do anexo, toque em Compartilhar ZIP e envie o relatório manualmente.</string>
+    <string name="settings_open_github_issue">Abrir solicitação no GitHub</string>
+    <string name="settings_share_zip">Compartilhar ZIP</string>
+    <string name="settings_share_bug_report_zip">Compartilhar ZIP do relatório de erro</string>
+    <string name="settings_bug_report_subject">Relatório de erro do PokeClaw BR %1$s</string>
+    <string name="settings_bug_report_body">Anexe este ZIP à sua solicitação no GitHub:\nhttps://github.com/agents-io/PokeClaw/issues/new</string>
+    <string name="settings_prepare_debug_report">Preparando relatório de diagnóstico…</string>
+    <string name="settings_max_tokens_per_task">Máximo de tokens por tarefa</string>
+    <string name="settings_unlimited">Ilimitado</string>
+    <string name="settings_max_cost_per_task_usd">Custo máximo por tarefa (USD)</string>
 </resources>
