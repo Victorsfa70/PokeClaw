@@ -124,14 +124,14 @@ class SettingsActivity : BaseActivity() {
         permAccessibility?.setTrailingText(capabilities.accessibilityStatusLabel)
         permNotification?.setTrailingText(capabilities.notificationPermissionStatusLabel)
         permNotifAccess?.setTrailingText(capabilities.notificationAccessStatusLabel)
-        permOverlay?.setTrailingText(if (capabilities.overlayGranted) "Enabled" else "Disabled")
-        permBattery?.setTrailingText(if (capabilities.batteryOptimizationIgnored) "Unrestricted" else "Restricted")
-        permStorage?.setTrailingText(if (capabilities.storageAccessGranted) "Enabled" else "Disabled")
+        permOverlay?.setTrailingText(if (capabilities.overlayGranted) getString(R.string.ui_enabled) else getString(R.string.ui_disabled))
+        permBattery?.setTrailingText(if (capabilities.batteryOptimizationIgnored) getString(R.string.ui_unrestricted) else getString(R.string.ui_restricted))
+        permStorage?.setTrailingText(if (capabilities.storageAccessGranted) getString(R.string.ui_enabled) else getString(R.string.ui_disabled))
     }
 
     private fun refreshExternalAutomation() {
         externalAutomationItem?.setTrailingText(
-            if (KVUtils.isExternalAutomationEnabled()) "Enabled" else "Disabled"
+            if (KVUtils.isExternalAutomationEnabled()) getString(R.string.ui_enabled) else getString(R.string.ui_disabled)
         )
     }
 
@@ -198,20 +198,20 @@ class SettingsActivity : BaseActivity() {
         if (KVUtils.isExternalAutomationEnabled()) {
             KVUtils.setExternalAutomationEnabled(false)
             refreshExternalAutomation()
-            Toast.makeText(this, "External Automation disabled", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, R.string.settings_external_automation_disabled, Toast.LENGTH_SHORT).show()
             return
         }
 
         ConfirmDialog.showWarm(
             context = this,
-            title = "Enable External Automation?",
-            message = "This lets trusted apps like Tasker, MacroDroid, or ADB start PokeClaw tasks with explicit Android intents. Keep it off unless you control the automation that will call it.",
-            actionTitle = "Enable",
+            title = getString(R.string.settings_enable_external_automation_title),
+            message = getString(R.string.settings_enable_external_automation_message),
+            actionTitle = getString(R.string.settings_enable),
             cancelTitle = getString(R.string.common_cancel),
             onAction = {
                 KVUtils.setExternalAutomationEnabled(true)
                 refreshExternalAutomation()
-                Toast.makeText(this, "External Automation enabled", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, R.string.settings_external_automation_enabled, Toast.LENGTH_SHORT).show()
             }
         )
     }
@@ -219,7 +219,7 @@ class SettingsActivity : BaseActivity() {
     private fun initMenuGroups() {
         // Permissions
         val permissionsGroup = findViewById<MenuGroup>(R.id.permissionsGroup)
-        permissionsGroup.setTitle("Permissions")
+        permissionsGroup.setTitle(getString(R.string.settings_permissions))
 
         permAccessibility = permissionsGroup.addMenuItem(
             leadingIcon = R.drawable.ic_accessibility,
@@ -426,11 +426,11 @@ class SettingsActivity : BaseActivity() {
 
         // Appearance
         val appearanceGroup = findViewById<MenuGroup>(R.id.appearanceGroup)
-        appearanceGroup.setTitle("Appearance")
+        appearanceGroup.setTitle(getString(R.string.settings_appearance))
 
         appearanceGroup.addMenuItem(
             leadingIcon = android.R.drawable.ic_menu_slideshow,
-            title = "Theme",
+            title = getString(R.string.settings_theme),
             onClick = {
                 startActivity(Intent(this, ThemeActivity::class.java))
             },
@@ -443,22 +443,22 @@ class SettingsActivity : BaseActivity() {
 
         // Tools
         val toolsGroup = findViewById<MenuGroup>(R.id.toolsGroup)
-        toolsGroup.setTitle("Tools")
+        toolsGroup.setTitle(getString(R.string.settings_tools))
 
         toolsGroup.addMenuItem(
             leadingIcon = android.R.drawable.ic_menu_manage,
-            title = "Manage Tools",
+            title = getString(R.string.settings_manage_tools),
             onClick = {
-                Toast.makeText(this, "12 tools enabled. Tool management coming soon.", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, getString(R.string.settings_tools_enabled_message, 12), Toast.LENGTH_SHORT).show()
             },
             showDivider = false
         ).apply {
-            setTrailingText("12 enabled")
+            setTrailingText(getString(R.string.settings_tools_enabled_count, 12))
         }
 
         // Remote Control
         val remoteGroup = findViewById<MenuGroup>(R.id.remoteGroup)
-        remoteGroup.setTitle("Remote Control")
+        remoteGroup.setTitle(getString(R.string.settings_remote_control))
 
         remoteGroup.addMenuItem(
             leadingIcon = android.R.drawable.ic_menu_send,
@@ -469,16 +469,16 @@ class SettingsActivity : BaseActivity() {
             showDivider = true
         ).apply {
             val token = KVUtils.getTelegramBotToken()
-            setTrailingText(if (token.isNotEmpty()) "Connected" else "Not connected")
+            setTrailingText(if (token.isNotEmpty()) getString(R.string.ui_connected) else getString(R.string.ui_not_connected))
         }
 
         externalAutomationItem = remoteGroup.addMenuItem(
             leadingIcon = android.R.drawable.ic_menu_share,
-            title = "External Automation",
+            title = getString(R.string.settings_external_automation),
             onClick = { toggleExternalAutomation() },
             showDivider = true
         ).apply {
-            setTrailingText(if (KVUtils.isExternalAutomationEnabled()) "Enabled" else "Disabled")
+            setTrailingText(if (KVUtils.isExternalAutomationEnabled()) getString(R.string.ui_enabled) else getString(R.string.ui_disabled))
         }
 
         remoteGroup.addMenuItem(
@@ -487,7 +487,7 @@ class SettingsActivity : BaseActivity() {
             onClick = { },
             showDivider = true
         ).apply {
-            setTrailingText("Coming soon")
+            setTrailingText(getString(R.string.ui_coming_soon))
         }
 
         remoteGroup.addMenuItem(
@@ -496,12 +496,12 @@ class SettingsActivity : BaseActivity() {
             onClick = { },
             showDivider = false
         ).apply {
-            setTrailingText("Coming soon")
+            setTrailingText(getString(R.string.ui_coming_soon))
         }
 
         // About
         val aboutGroup = findViewById<MenuGroup>(R.id.aboutGroup)
-        aboutGroup.setTitle("About")
+        aboutGroup.setTitle(getString(R.string.settings_about))
 
         aboutGroup.addMenuItem(
             leadingIcon = android.R.drawable.ic_menu_info_details,
@@ -514,7 +514,7 @@ class SettingsActivity : BaseActivity() {
 
         aboutGroup.addMenuItem(
             leadingIcon = android.R.drawable.ic_menu_send,
-            title = "Report a Bug",
+            title = getString(R.string.settings_report_bug),
             onClick = { reportBug() },
             showDivider = true
         ).apply {
@@ -523,22 +523,22 @@ class SettingsActivity : BaseActivity() {
 
         aboutGroup.addMenuItem(
             leadingIcon = android.R.drawable.ic_menu_upload,
-            title = "Share Debug Report",
+            title = getString(R.string.settings_share_debug_report),
             onClick = { shareDebugReport() },
             showDivider = true
         ).apply {
-            setTrailingText("ZIP logs + state")
+            setTrailingText(getString(R.string.settings_zip_logs_state))
         }
 
         aboutGroup.addMenuItem(
             leadingIcon = android.R.drawable.ic_menu_share,
             title = "GitHub",
             onClick = {
-                startActivity(Intent(Intent.ACTION_VIEW, "https://github.com/agents-io/PokeClaw".toUri()))
+                startActivity(Intent(Intent.ACTION_VIEW, "https://github.com/Victorsfa70/PokeClaw".toUri()))
             },
             showDivider = true
         ).apply {
-            setTrailingText("agents-io/PokeClaw")
+            setTrailingText("Victorsfa70/PokeClaw")
         }
 
         aboutGroup.addMenuItem(
@@ -555,7 +555,7 @@ class SettingsActivity : BaseActivity() {
 
     private fun reportBug() {
         buildSupportBundle(
-            preparingToast = "Preparing bug report…"
+            preparingToast = getString(R.string.settings_prepare_bug_report)
         ) { report ->
             AlertDialog.show(
                 context = this@SettingsActivity,
@@ -611,7 +611,7 @@ class SettingsActivity : BaseActivity() {
                 onReportReady(report)
             }.onFailure { error ->
                 XLog.e("SettingsActivity", "Failed to build debug report", error)
-                Toast.makeText(this@SettingsActivity, "Failed to build debug report", Toast.LENGTH_LONG).show()
+                Toast.makeText(this@SettingsActivity, R.string.settings_failed_debug_report, Toast.LENGTH_LONG).show()
             }
         }
     }
@@ -629,11 +629,11 @@ class SettingsActivity : BaseActivity() {
             startActivity(Intent(Intent.ACTION_VIEW, issueUri))
             Toast.makeText(
                 this,
-                "Attach ${report.name} to the GitHub issue after the page opens",
+                getString(R.string.settings_attach_report, report.name),
                 Toast.LENGTH_LONG
             ).show()
         } catch (e: ActivityNotFoundException) {
-            Toast.makeText(this, "No app available to open GitHub", Toast.LENGTH_LONG).show()
+            Toast.makeText(this, R.string.settings_no_app_github, Toast.LENGTH_LONG).show()
         }
     }
 
@@ -684,7 +684,7 @@ class SettingsActivity : BaseActivity() {
         try {
             startActivity(Intent.createChooser(intent, chooserTitle))
         } catch (e: ActivityNotFoundException) {
-            Toast.makeText(this@SettingsActivity, "No app available to share the report", Toast.LENGTH_LONG).show()
+            Toast.makeText(this@SettingsActivity, R.string.settings_no_app_share_report, Toast.LENGTH_LONG).show()
         }
     }
 
@@ -822,16 +822,16 @@ class SettingsActivity : BaseActivity() {
 
         val costInput = android.widget.EditText(this).apply {
             inputType = android.text.InputType.TYPE_CLASS_NUMBER or android.text.InputType.TYPE_NUMBER_FLAG_DECIMAL
-            hint = "Blank = no cost cap"
+            hint = getString(R.string.settings_blank_no_cost_cap)
             setText(currentCost?.let { String.format("%.2f", it) } ?: "")
             setTextColor(getColor(R.color.colorTextPrimary))
         }
         layout.addView(costInput)
 
         android.app.AlertDialog.Builder(this)
-            .setTitle("Task Budget")
+            .setTitle(getString(R.string.settings_task_budget))
             .setView(layout)
-            .setPositiveButton("Save") { _, _ ->
+            .setPositiveButton(getString(R.string.ui_save)) { _, _ ->
                 val newTokens = tokenValues[tokenSpinner.selectedItemPosition]
                 val newCost = costInput.text.toString().trim().toDoubleOrNull()
 
@@ -845,10 +845,10 @@ class SettingsActivity : BaseActivity() {
                 }
 
                 val summary = io.agents.pokeclaw.agent.TaskBudget.describeCurrentBudget()
-                Toast.makeText(this, "Budget: $summary", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, getString(R.string.settings_budget_summary, summary), Toast.LENGTH_SHORT).show()
                 recreate()
             }
-            .setNegativeButton("Cancel", null)
+            .setNegativeButton(getString(R.string.ui_cancel), null)
             .show()
     }
 }
