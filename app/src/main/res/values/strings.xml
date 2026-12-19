@@ -387,4 +387,6 @@
     <string name="monitor_missing_permissions">Missing required permissions for monitoring.</string>
     <string name="monitor_setup">Setting up auto-reply for %1$s on %2$s...</string>
     <string name="monitor_active">✓ Auto-reply is now active for %1$s.\nMonitoring in background. You can stop it anytime from the bar above.</string>
+    <string name="monitor_local_mode_instruction">Local mode starts monitoring from the Background card. Open Background, choose the app and contact, then tap Start Monitoring.</string>
+    <string name="monitor_status_active">✓ Auto-reply active for %1$s.\nMonitoring in background. Stop it from the bar above.</string>
 </resources>
