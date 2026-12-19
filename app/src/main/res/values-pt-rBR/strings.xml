@@ -354,4 +354,9 @@
     <string name="chat_stop_all">Parar tudo</string>
     <string name="channel_config_bot_token">Token do bot</string>
     <string name="chat_image_upload_coming_soon">O envio de imagens estará disponível em breve</string>
+    <string name="chat_menu_cd">Menu</string>
+    <string name="chat_settings_cd">Configurações</string>
+    <string name="chat_switch_model_cd">Trocar modelo</string>
+    <string name="chat_toggle_cd">Alternar</string>
+    <string name="chat_example_contact">Ex.: Mãe, +55 11 99999-9999</string>
 </resources>
