@@ -340,7 +340,7 @@
     <string name="chat_send_message">Send Message</string>
     <string name="chat_send_message_description">Send a message to someone via any messaging app</string>
     <string name="chat_send_message_smart_llm">With a smarter LLM, you can just type:</string>
-    <string name="chat_send_message_example">"send hi to Mom on WhatsApp"</string>
+    <string name="chat_send_message_example">\"send hi to Mom on WhatsApp\"</string>
     <string name="chat_send_prefix">Send </string>
     <string name="chat_message_placeholder">message</string>
     <string name="chat_to_prefix">to </string>
