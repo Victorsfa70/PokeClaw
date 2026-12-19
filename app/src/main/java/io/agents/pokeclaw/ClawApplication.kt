@@ -31,7 +31,6 @@ class ClawApplication : BaseApp() {
 
     override fun onCreate() {
         super.onCreate()
-        applyInitialAppLanguage()
         AppCapabilityCoordinator.markProcessStart()
         instance = this
         AppLogStore.init(this)
@@ -66,7 +65,7 @@ class ClawApplication : BaseApp() {
         }, "app-async-init").start()
     }
 
-    private fun applyInitialAppLanguage() {
+    fun ensureDefaultAppLanguage() {
         val prefs = getSharedPreferences("pokeclaw_br_settings", MODE_PRIVATE)
         if (!prefs.getBoolean("language_initialized", false)) {
             AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags("pt-BR"))
