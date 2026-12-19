@@ -462,7 +462,7 @@ class SettingsActivity : BaseActivity() {
 
         remoteGroup.addMenuItem(
             leadingIcon = android.R.drawable.ic_menu_send,
-            title = "Telegram Bot",
+            title = getString(R.string.settings_telegram_bot),
             onClick = {
                 channelConfigLauncher.launch(ChannelConfigActivity.ChannelType.TELEGRAM)
             },
@@ -492,7 +492,7 @@ class SettingsActivity : BaseActivity() {
 
         remoteGroup.addMenuItem(
             leadingIcon = android.R.drawable.ic_menu_myplaces,
-            title = "Web Dashboard",
+            title = getString(R.string.settings_web_dashboard),
             onClick = { },
             showDivider = false
         ).apply {
@@ -518,7 +518,7 @@ class SettingsActivity : BaseActivity() {
             onClick = { reportBug() },
             showDivider = true
         ).apply {
-            setTrailingText("GitHub + ZIP")
+            setTrailingText(getString(R.string.settings_github_zip))
         }
 
         aboutGroup.addMenuItem(
@@ -543,7 +543,7 @@ class SettingsActivity : BaseActivity() {
 
         aboutGroup.addMenuItem(
             leadingIcon = android.R.drawable.ic_menu_compass,
-            title = "Built by",
+            title = getString(R.string.settings_built_by),
             onClick = {
                 startActivity(Intent(Intent.ACTION_VIEW, "https://github.com/ithiria894".toUri()))
             },
