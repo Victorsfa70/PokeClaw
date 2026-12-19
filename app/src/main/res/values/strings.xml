@@ -309,4 +309,14 @@
     <string name="floating_tap_to_stop">Tap to stop</string>
     <string name="floating_step_status">Step %1$d | %2$s | %3$s</string>
     <string name="floating_step_only">Step %1$d</string>
+    <string name="llm_download_model_below">Download a model below</string>
+    <string name="llm_status_ready">● Ready</string>
+    <string name="llm_status_missing">● Missing file</string>
+    <string name="llm_on_device">On-device</string>
+    <string name="llm_status_connected">● Connected</string>
+    <string name="llm_no_default_cloud_model">No default cloud model</string>
+    <string name="llm_active_label">✓ Active</string>
+    <string name="llm_default_label">✓ Default</string>
+    <string name="llm_use_label">Use</string>
+    <string name="llm_provider_cloud">Cloud</string>
 </resources>
