@@ -68,8 +68,8 @@ class ClawApplication : BaseApp() {
     fun ensureDefaultAppLanguage() {
         val prefs = getSharedPreferences("pokeclaw_br_settings", MODE_PRIVATE)
         if (!prefs.getBoolean("language_initialized", false)) {
-            AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags("pt-BR"))
             prefs.edit().putBoolean("language_initialized", true).apply()
+            AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags("pt-BR"))
         }
     }
 
