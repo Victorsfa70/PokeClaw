@@ -472,6 +472,11 @@ class DefaultAgentService : AgentService {
             append(emailComposeGuard.buildPromptSection())
             append(directDeviceDataGuard.buildPromptSection())
             append(buildDeviceContext())
+            append("\n\n## Idioma de resposta\n")
+            append("Responda sempre em português brasileiro (pt-BR), com linguagem natural e clara. ")
+            append("Mantenha nomes de ferramentas, parâmetros, identificadores, códigos e textos literais da interface exatamente como aparecem quando necessário para executar ações. ")
+            append("Se o usuário pedir explicitamente outro idioma, responda nesse idioma apenas para aquela solicitação. ")
+            append("Não traduza comandos técnicos que precisem ser usados literalmente.\n")
         }
 
         val messages = mutableListOf<ChatMessage>()
