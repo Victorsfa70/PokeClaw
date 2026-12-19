@@ -5,6 +5,7 @@ package io.agents.pokeclaw.agent.llm
 
 import android.content.Context
 import android.os.StatFs
+import io.agents.pokeclaw.R
 import io.agents.pokeclaw.utils.XLog
 import okhttp3.OkHttpClient
 import okhttp3.Request
