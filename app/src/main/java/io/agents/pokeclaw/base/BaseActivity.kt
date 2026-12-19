@@ -15,6 +15,7 @@ import androidx.core.view.updatePadding
 import com.blankj.utilcode.util.AdaptScreenUtils
 import com.blankj.utilcode.util.BarUtils
 import io.agents.pokeclaw.R
+import io.agents.pokeclaw.ClawApplication
 
 /**
  *
@@ -29,6 +30,7 @@ open class BaseActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        ClawApplication.instance.ensureDefaultAppLanguage()
         applyStatusBarMode()
 
         // Handle status bar height uniformly - applied after layout is loaded
