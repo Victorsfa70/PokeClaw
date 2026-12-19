@@ -24,14 +24,14 @@ import org.json.JSONObject
  * Debug-only broadcast receiver for triggering tasks via ADB without UI interaction.
  *
  * Usage:
- *   adb shell am broadcast -a io.agents.pokeclaw.DEBUG_TASK --es task "open my camera"
+ *   adb shell am broadcast -a io.github.victorsfa70.pokeclawbr.DEBUG_TASK --es task "open my camera"
  *
  * Set Cloud LLM config (any provider):
- *   adb shell am broadcast -a io.agents.pokeclaw.DEBUG_TASK --es task "config:" \
+ *   adb shell am broadcast -a io.github.victorsfa70.pokeclawbr.DEBUG_TASK --es task "config:" \
  *     --es api_key "sk-..." --es model_name "gpt-4o-mini"
  *
  * With custom base URL (OpenRouter, Groq, Ollama, etc.):
- *   adb shell am broadcast -a io.agents.pokeclaw.DEBUG_TASK --es task "config:" \
+ *   adb shell am broadcast -a io.github.victorsfa70.pokeclawbr.DEBUG_TASK --es task "config:" \
  *     --es api_key "sk-..." --es base_url "https://api.openrouter.ai/v1" --es model_name "google/gemini-2.5-flash"
  */
 class DebugTaskReceiver : BroadcastReceiver() {
