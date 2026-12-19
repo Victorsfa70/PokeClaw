@@ -71,8 +71,8 @@ class TaskFlowController(
 
         if (ModelConfigRepository.snapshot().isLocalActive() && isLikelyMonitorRequest(text)) {
             addUser(text)
-            addSystem("Local mode starts monitoring from the Background card. Open Background, choose the app/contact, then tap Start Monitoring.")
-            onTaskTerminal?.invoke(TaskEvent.Failed("Local mode starts monitoring from the Background card."))
+            addSystem(activity.getString(R.string.monitor_local_mode_instruction))
+            onTaskTerminal?.invoke(TaskEvent.Failed(activity.getString(R.string.monitor_local_mode_instruction)))
             return
         }
 
@@ -386,7 +386,7 @@ class TaskFlowController(
             lastMonitorStatusNote = null
             return
         }
-        val note = "✓ Auto-reply active for $contacts.\nMonitoring in background — stop from bar above."
+        val note = activity.getString(R.string.monitor_status_active, contacts)
         if (note == lastMonitorStatusNote) return
         addSystem(note)
         lastMonitorStatusNote = note
