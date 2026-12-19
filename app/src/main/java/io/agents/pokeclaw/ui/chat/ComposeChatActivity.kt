@@ -11,7 +11,7 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.widget.Toast
-import androidx.activity.ComponentActivity
+import androidx.appcompat.app.AppCompatActivity
 import androidx.activity.compose.setContent
 import androidx.compose.runtime.*
 import androidx.compose.runtime.collectAsState
@@ -33,7 +33,7 @@ import java.util.concurrent.Executors
  * Chat runtime ownership lives in [ChatSessionController].
  * This activity keeps lifecycle wiring, task flows, and sidebar/history UI state.
  */
-class ComposeChatActivity : ComponentActivity() {
+class ComposeChatActivity : AppCompatActivity() {
 
     companion object {
         private const val TAG = "ComposeChatActivity"
