@@ -159,7 +159,7 @@ object TaskParser {
     }
 
     private val TIMER_PATTERN = Regex(
-        """(?:(?:set|start|definir|defina|iniciar|inicie|criar|crie)\s+)?(?:timer|temporizador|cronômetro|cronometro|contagem\s+regressiva|countdown|計時)\s*(?:um\s+)?(?:(?:for|de|por|para)\s*)?(\d+)\s*(seconds?|secs?|minutes?|mins?|hours?|hrs?|segundos?|minutos?|horas?|s|m|h)""",
+        """(?:(?:set|start|definir|defina|iniciar|inicie|criar|crie|colocar|coloque)\s+)?(?:um\s+)?(?:timer|temporizador|cronômetro|cronometro|contagem\s+regressiva|countdown|計時)\s*(?:(?:for|de|por|para)\s*)?(\d+)\s*(seconds?|secs?|minutes?|mins?|hours?|hrs?|segundos?|minutos?|horas?|s|m|h)""",
         RegexOption.IGNORE_CASE
     )
 
