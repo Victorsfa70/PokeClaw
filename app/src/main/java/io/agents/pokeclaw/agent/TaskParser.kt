@@ -186,7 +186,7 @@ object TaskParser {
     private fun matchScreenshot(lower: String): ParseResult? {
         if (!lower.contains("screenshot") && !lower.contains("screencap") &&
             !lower.contains("captura de tela") && !lower.contains("capturar tela") &&
-            !lower.contains("tirar print") && !lower.contains("capturar a tela") && !lower.contains("print da tela") && lower != "print" &&
+            !lower.contains("tirar print") && !lower.contains("tira print") && !lower.contains("tirar um print") && !lower.contains("capturar a tela") && !lower.contains("print da tela") && lower != "print" &&
             !lower.contains("截圖") && !lower.contains("影相")) return null
         return ParseResult(
             action = "screenshot",
@@ -276,7 +276,7 @@ object TaskParser {
     }
 
     private val OPEN_APP_PATTERN = Regex(
-        """(?:open|launch|start|abrir|abra|abre|iniciar|inicie|打開|開)\s+(?:(?:the|o|a|um|uma)\s+)?(.+?)(?:\s+(?:app|aplicativo))?$""", RegexOption.IGNORE_CASE
+        """(?:open|launch|start|abrir|abra|abre|iniciar|inicie|打開|開)\s+(?:(?:the|o|a|um|uma)\s+)?(?:(?:app|aplicativo)\s+)?(.+?)(?:\s+(?:app|aplicativo))?$""", RegexOption.IGNORE_CASE
     )
 
     private fun matchOpenApp(lower: String, original: String, installedPackages: List<String>): ParseResult? {
