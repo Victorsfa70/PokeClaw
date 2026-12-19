@@ -414,7 +414,7 @@ Always answer in Brazilian Portuguese (pt-BR) by default, using clear and natura
     fun startNewConversationRuntime() {
         if (cloudClient != null) {
             cloudHistory.clear()
-            cloudHistory.add(SystemMessage.from(BASE_SYSTEM_PROMPT))
+            cloudHistory.add(SystemMessage.from(io.agents.pokeclaw.agent.PromptUtils.applyGlobalPrompt(BASE_SYSTEM_PROMPT)))
             postToMain {
                 addSystem("New conversation started.")
                 onRefreshSidebarHistory()
@@ -562,7 +562,7 @@ Always answer in Brazilian Portuguese (pt-BR) by default, using clear and natura
 
     private fun buildConversationConfig(systemPrompt: String? = null): ConversationConfig {
         val requestedPrompt = systemPrompt ?: BASE_SYSTEM_PROMPT
-        val languageInstruction = "Always answer in Brazilian Portuguese (pt-BR) by default, unless the user explicitly requests another language."
+        val languageInstruction = "Always answer in Brazilian Portuguese (pt-BR) by default"
         val promptWithLanguage = if (requestedPrompt.contains(languageInstruction)) {
             requestedPrompt
         } else {
