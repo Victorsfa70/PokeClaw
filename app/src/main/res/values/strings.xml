@@ -382,7 +382,7 @@
     <string name="settings_language_pt_br">Português (Brasil)</string>
     <string name="settings_language_en">English</string>
     <string name="settings_language_system">System default</string>
-    <string name="monitor_target_missing">Could not figure out who to monitor. Example: "monitor Mom on WhatsApp".</string>
+    <string name="monitor_target_missing">Could not figure out who to monitor. Example: monitor Mom on WhatsApp.</string>
     <string name="monitor_enable_permissions">Enable %1$s in Settings first.</string>
     <string name="monitor_missing_permissions">Missing required permissions for monitoring.</string>
     <string name="monitor_setup">Setting up auto-reply for %1$s on %2$s...</string>
