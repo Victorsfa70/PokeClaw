@@ -11,6 +11,8 @@ import io.agents.pokeclaw.tool.ToolRegistry
 import io.agents.pokeclaw.utils.AppLogStore
 import io.agents.pokeclaw.utils.KVUtils
 import io.agents.pokeclaw.utils.XLog
+import androidx.appcompat.app.AppCompatDelegate
+import androidx.core.os.LocaleListCompat
 import com.blankj.utilcode.util.NetworkUtils
 
 /**
@@ -29,6 +31,7 @@ class ClawApplication : BaseApp() {
 
     override fun onCreate() {
         super.onCreate()
+        applyInitialAppLanguage()
         AppCapabilityCoordinator.markProcessStart()
         instance = this
         AppLogStore.init(this)
@@ -61,6 +64,14 @@ class ClawApplication : BaseApp() {
                 android.util.Log.e("POKECLAW_INIT", "app-async-init CRASHED: ${e.message}", e)
             }
         }, "app-async-init").start()
+    }
+
+    private fun applyInitialAppLanguage() {
+        val prefs = getSharedPreferences("pokeclaw_br_settings", MODE_PRIVATE)
+        if (!prefs.getBoolean("language_initialized", false)) {
+            AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags("pt-BR"))
+            prefs.edit().putBoolean("language_initialized", true).apply()
+        }
     }
 
     private var networkListener: NetworkUtils.OnNetworkStatusChangedListener? = null
