@@ -88,8 +88,10 @@ object TaskParser {
         if (message.isBlank() || contact.isBlank()) return null
         if (contact.contains("@")) return null
 
-        val contextual = setOf("that", "this", "it", "them", "above", "summary", "token", "isso", "aquilo", "acima", "resumo", "mensagem", "texto")
-        val messageTokens = message.lowercase().split(Regex("\\s+")).filter { it.isNotBlank() }
+        val messageLower = message.lowercase().trim()
+        if (messageLower in setOf("mensagem", "uma mensagem", "texto", "um texto", "uma mensagem de texto")) return null
+        val contextual = setOf("that", "this", "it", "them", "above", "summary", "token", "isso", "aquilo", "acima", "resumo")
+        val messageTokens = messageLower.split(Regex("\\s+")).filter { it.isNotBlank() }
         if (messageTokens.any { it in contextual }) return null
 
         return ParseResult(
