@@ -12,7 +12,7 @@ import android.content.Intent
  *
  * Example:
  * adb shell am broadcast \
- *   -a io.agents.pokeclaw.RUN_TASK \
+ *   -a io.github.victorsfa70.pokeclawbr.RUN_TASK \
  *   -p io.agents.pokeclaw \
  *   --es task "Summarize my notifications"
  */
