@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PokeClaw BR</string>
+
+    <!-- Comum -->
+    <string name="common_confirm">OK</string>
+    <string name="common_cancel">Cancelar</string>
+    <string name="common_close">Fechar</string>
+    <string name="common_save">Salvar</string>
+    <string name="common_agree">Concordar</string>
+    <string name="common_bound">Conectado</string>
+    <string name="common_unbound">Desconectado</string>
+    <string name="common_unconfigured">Não configurado</string>
+    <string name="common_unbound_success">Desconectado</string>
+    <string name="channel_discord">Discord</string>
+    <string name="channel_telegram">Telegram</string>
+    <string name="channel_wechat">WeChat</string>
+    <string name="common_load_failed">Falha ao carregar: %s</string>
+
+    <string name="app_slogan">Agentes de IA que fazem as coisas acontecerem</string>
+
+    <!-- Guia -->
+    <string name="guide_page_title">Configuração de permissões</string>
+    <string name="guide_page_subtitle">Ative as permissões a seguir para que o aplicativo funcione corretamente</string>
+    <string name="guide_skip">Pular</string>
+    <string name="guide_start">Começar</string>
+    <string name="guide_title_accessibility">Serviço de acessibilidade</string>
+    <string name="guide_desc_accessibility">Permite que o PokeClaw leia a tela e toque nos botões por você. Toque para ativar.</string>
+    <string name="guide_title_notification">Notificações de tarefas</string>
+    <string name="guide_desc_notification">Permite que o PokeClaw mostre o progresso enquanto uma tarefa ou monitoramento estiver ativo. Toque para ativar.</string>
+    <string name="guide_title_overlay">Sobreposição do sistema</string>
+    <string name="guide_desc_overlay">Exibe um painel flutuante de status enquanto as tarefas são executadas. Toque para ativar.</string>
+    <string name="guide_title_battery">Exceção de otimização de bateria</string>
+    <string name="guide_desc_battery">Impede que o sistema encerre o PokeClaw. Toque para permitir.</string>
+    <string name="guide_title_storage">Acesso a arquivos</string>
+    <string name="guide_desc_storage">Permite que o PokeClaw leia e grave arquivos no dispositivo. Toque para ativar.</string>
+
+    <!-- Tela inicial -->
+    <string name="home_need_notification_permission">A permissão de notificações é necessária</string>
+    <string name="home_enable_accessibility">Ative o serviço de acessibilidade do PokeClaw</string>
+    <string name="home_accessibility_enabled">Serviço de acessibilidade ativado</string>
+    <string name="home_notification_enabled">Notificações de tarefas ativadas</string>
+    <string name="home_overlay_enabled">Permissão de sobreposição ativada</string>
+    <string name="home_battery_ignored">Otimização de bateria desativada para este app</string>
+    <string name="home_permission_enabled">Ativada</string>
+    <string name="home_card_accessibility_title">Serviço de acessibilidade</string>
+    <string name="home_card_accessibility_subtitle">Para controlar o celular automaticamente</string>
+    <string name="home_card_notification_title">Notificações de tarefas</string>
+    <string name="home_card_notification_subtitle">Somente durante tarefas ou monitoramento</string>
+    <string name="home_card_system_window_title">Janela do sistema</string>
+    <string name="home_card_system_window_subtitle">Painel flutuante sobre outros aplicativos</string>
+    <string name="home_card_battery_title">Exceção de otimização de bateria</string>
+    <string name="home_card_battery_subtitle">Evita que o app seja encerrado em segundo plano</string>
+    <string name="home_card_storage_title">Acesso a arquivos</string>
+    <string name="home_card_storage_subtitle">Ler e gravar arquivos do dispositivo</string>
+    <string name="home_storage_enabled">Permissão de acesso a arquivos concedida</string>
+    <string name="home_enable_storage">Permita o acesso a todos os arquivos</string>
+    <string name="home_cancel_task">Parar tarefa atual</string>
+    <string name="home_cancel_task_success">Tarefa da IA interrompida</string>
+    <string name="home_no_task_running">Nenhuma tarefa em execução</string>
+
+    <!-- Configurações -->
+    <string name="settings_title">Configurações</string>
+    <string name="settings_group_channel">Canais</string>
+    <string name="settings_group_model">Modelo de IA</string>
+
+    <!-- Desconectar -->
+    <string name="unbind_title">Desconectar</string>
+    <string name="unbind_message">Desconectar %1$s? Você não receberá mais mensagens pelo %2$s.</string>
+    <string name="unbind_action">Desconectar</string>
+
+    <!-- Configuração de canais -->
+    <string name="channel_config_discord_title">Configuração do Discord</string>
+    <string name="channel_config_discord_tip">Informe o token do bot (em Discord Developer Portal → página Bot). A opção Message Content Intent precisa estar ativada.</string>
+    <string name="channel_config_discord_hint1">Informe o token do bot</string>
+    <string name="channel_config_telegram_title">Configuração do Telegram</string>
+    <string name="channel_config_telegram_tip">Informe o token do bot (crie um bot pelo @BotFather no Telegram para obter o token)</string>
+    <string name="channel_config_telegram_hint1">Informe o token do bot</string>
+    <string name="channel_config_wechat_title">Configuração do WeChat</string>
+    <string name="channel_config_wechat_tip">Leia o QR Code com o WeChat para autorizar o bot. O token e o endereço da API serão salvos automaticamente após a confirmação.</string>
+    <string name="channel_config_wechat_btn_scan">Obter QR Code</string>
+    <string name="channel_config_wechat_scanning">Aguardando leitura…</string>
+    <string name="channel_config_wechat_confirmed">Autorização confirmada</string>
+    <string name="wechat_qr_failed">Não foi possível obter o QR Code do WeChat</string>
+    <string name="wechat_unsupported_media">Mensagem do tipo %s recebida. Esse tipo ainda não é compatível. Envie um comando de texto.</string>
+    <string name="wechat_media_image">imagem</string>
+    <string name="wechat_media_video">vídeo</string>
+    <string name="wechat_media_file">arquivo</string>
+    <string name="wechat_media_voice">áudio</string>
+    <string name="wechat_media_unknown">mídia</string>
+    <string name="channel_config_saved">Configuração salva</string>
+    <string name="channel_config_lan_hint">💡 Ative "Configuração pela rede local" nas Configurações para configurar pelo navegador</string>
+    <string name="channel_config_lan_hint_running">💡 Abra %s no navegador para configurar</string>
+    <string name="channel_config_lan_copied">Endereço copiado</string>
+
+    <!-- Configuração do modelo de linguagem -->
+    <string name="llm_config_title">Configuração do modelo de IA</string>
+    <string name="llm_config_tip">Informe a chave de API, o endereço base e o nome do modelo. Os dados são armazenados somente no dispositivo.</string>
+    <string name="llm_config_api_key">Chave de API</string>
+    <string name="llm_config_api_key_hint">Ex.: sk-xxx (OpenAI) ou a chave do seu provedor</string>
+    <string name="llm_config_base_url">Endereço base</string>
+    <string name="llm_config_base_url_hint">Ex.: https://api.openai.com/v1 (deixe vazio para usar o endereço padrão da OpenAI)</string>
+    <string name="llm_config_model_name">Nome do modelo</string>
+    <string name="llm_config_model_name_hint">Ex.: gpt-4o, gpt-4o-mini, claude-3-5-sonnet</string>
+    <string name="llm_config_saved">Configuração do modelo de IA salva</string>
+    <string name="llm_config_api_key_required">Informe a chave de API</string>
+    <string name="menu_llm_config">Configuração do modelo de IA</string>
+
+    <!-- Menu de configurações -->
+    <string name="menu_discord">Discord</string>
+    <string name="menu_telegram">Telegram</string>
+    <string name="menu_wechat">WeChat</string>
+    <string name="menu_lan_config">Configuração pela rede local</string>
+    <string name="lan_config_stopped">Desativada</string>
+    <string name="lan_config_no_wifi">Conecte-se a uma rede Wi-Fi primeiro</string>
+
+    <!-- Protocolo -->
+    <string name="protocol_agree_title">Diretrizes de privacidade</string>
+    <string name="protocol_alert_title">Termos e privacidade</string>
+    <string name="protocol_disagree">Não concordo</string>
+    <string name="protocol_agree_continue">Concordar e continuar</string>
+
+    <!-- Janela flutuante -->
+    <string name="floating_ai_label">IA</string>
+    <string name="floating_task_received">Recebido: "%s"</string>
+
+    <!-- Notificação do serviço em primeiro plano -->
+    <string name="notification_channel_name">Status do PokeClaw</string>
+    <string name="notification_channel_description">Mostra o status e as estatísticas de execução do PokeClaw</string>
+    <string name="notification_content_title">PokeClaw · Tarefa em andamento</string>
+    <string name="notification_content_text">Executando tarefa...</string>
+
+    <!-- Mensagens dos canais -->
+    <string name="channel_msg_task_cancelled">Tarefa cancelada manualmente</string>
+    <string name="channel_msg_service_not_ready">O serviço ainda não está pronto. Tente novamente mais tarde.</string>
+    <string name="channel_msg_tool_success">Concluído</string>
+    <string name="channel_msg_tool_failure">Falhou</string>
+    <string name="channel_msg_tool_execution">[%1$s]: %2$s</string>
+    <string name="channel_msg_task_error">Erro: %s</string>
+    <string name="channel_msg_no_accessibility">Permissão de acessibilidade ausente. Não é possível executar a tarefa.</string>
+    <string name="channel_msg_task_in_progress">Já existe uma tarefa em execução. Aguarde.</string>
+    <string name="channel_msg_system_dialog_blocked">Uma janela do sistema pode estar bloqueando a tela. Verifique e resolva isso manualmente antes de tentar novamente.</string>
+
+    <!-- Acessibilidade -->
+    <string name="cd_back_button">Voltar</string>
+    <string name="cd_settings">Configurações</string>
+    <string name="cd_clear_input">Limpar campo</string>
+    <string name="cd_checkbox">Alternar caixa de seleção</string>
+    <string name="cd_selected">Selecionado</string>
+    <string name="cd_task_success">Tarefa concluída</string>
+    <string name="cd_task_error">Falha na tarefa</string>
+    <string name="cd_channel_logo">Logotipo do canal</string>
+    <string name="cd_app_logo">Logotipo do aplicativo</string>
+    <string name="cd_floating_idle">PokeClaw — toque para abrir</string>
+    <string name="cd_qr_code">QR Code</string>
+    <string name="cd_toggle_password">Mostrar ou ocultar senha</string>
+    <string name="cd_copy">Copiar</string>
+    <string name="cd_arrow_right">Mais opções</string>
+    <string name="cd_empty_state">Nenhum dado</string>
+    <string name="cd_error_state">Falha ao carregar</string>
+
+    <!-- Agente -->
+    <string name="agent_accessibility_not_enabled">O serviço de acessibilidade não está ativado</string>
+    <string name="agent_task_cancelled">Tarefa cancelada</string>
+    <string name="agent_task_completed">Tarefa concluída</string>
+    <string name="agent_task_cancel">Tarefa cancelada</string>
+    <string name="agent_api_call_failed">Falha ao chamar o serviço de IA: %s</string>
+    <string name="agent_max_iterations">O limite máximo de etapas (%d) foi atingido sem concluir a tarefa</string>
+
+    <!-- Ferramenta de arquivos -->
+    <string name="tool_no_storage_permission">Sem permissão para ler ou gravar arquivos</string>
+    <string name="tool_file_not_found">Arquivo não encontrado: %s</string>
+    <string name="tool_not_a_file">O caminho não corresponde a um arquivo: %s</string>
+    <string name="tool_no_task_channel">Nenhum canal de tarefa ativo</string>
+    <string name="tool_file_sent">Arquivo enviado: %s</string>
+    <string name="tool_file_send_failed">Falha ao enviar o arquivo: %s</string>
+
+    <!-- Nomes das ferramentas -->
+    <string name="tool_name_screenshot">Capturar tela</string>
+    <string name="tool_name_send_file">Enviar arquivo</string>
+    <string name="tool_name_wait">Aguardar</string>
+    <string name="tool_name_get_screen_info">Obter informações da tela</string>
+    <string name="tool_name_finish">Concluir tarefa</string>
+    <string name="tool_name_open_app">Abrir aplicativo</string>
+    <string name="tool_name_get_installed_apps">Listar aplicativos instalados</string>
+    <string name="tool_name_system_key">Tecla do sistema</string>
+    <string name="tool_name_tap">Tocar</string>
+    <string name="tool_name_swipe">Deslizar</string>
+    <string name="tool_name_input_text">Digitar texto</string>
+    <string name="tool_name_find_node_info">Localizar elemento</string>
+    <string name="tool_name_long_press">Toque longo</string>
+    <string name="tool_name_repeat_actions">Repetir ações</string>
+    <string name="tool_name_volume_up">Aumentar volume</string>
+    <string name="tool_name_volume_down">Diminuir volume</string>
+    <string name="tool_name_dpad_up">Direcional para cima</string>
+    <string name="tool_name_dpad_down">Direcional para baixo</string>
+    <string name="tool_name_dpad_left">Direcional para a esquerda</string>
+    <string name="tool_name_dpad_right">Direcional para a direita</string>
+    <string name="tool_name_dpad_center">Centro do direcional</string>
+    <string name="tool_name_press_menu">Menu</string>
+    <string name="tool_name_press_power">Ligar/desligar</string>
+    <string name="tool_name_search_app">Pesquisar aplicativo</string>
+    <string name="tool_name_clipboard">Área de transferência</string>
+    <string name="tool_name_scroll_to_find">Rolar para localizar</string>
+
+    <!-- Diálogo de entrada -->
+    <string name="input_dialog_need_more">Digite pelo menos %d caracteres</string>
+    <string name="input_dialog_need_less">Digite no máximo %d caracteres</string>
+    <string name="input_dialog_no_zero">Informe um valor diferente de zero</string>
+
+    <!-- Entrada por voz -->
+    <string name="voice_input_button_cd">Entrada por voz</string>
+    <string name="voice_input_prompt">Pode falar…</string>
+    <string name="voice_input_unavailable">O reconhecimento de voz não está disponível neste dispositivo</string>
+    <string name="voice_input_error">Falha no reconhecimento de voz. Tente novamente.</string>
+
+    <!-- Instruções globais -->
+    <string name="global_prompt_title">Instruções gerais</string>
+    <string name="global_prompt_dialog_title">Editar instruções gerais</string>
+    <string name="global_prompt_hint">Instruções aplicadas a todas as conversas. Deixe vazio para desativar.</string>
+    <string name="global_prompt_not_set">Não configuradas</string>
+    <string name="global_prompt_set_status">Configuradas (%d caracteres)</string>
+
+    <!-- Endereço personalizado do modelo local -->
+    <string name="custom_local_model_url_title">Endereço personalizado do modelo local</string>
+    <string name="custom_local_model_url_dialog_title">Endereço para baixar o modelo personalizado</string>
+    <string name="custom_local_model_url_hint">https://… endereço direto para baixar um arquivo .litertlm. Avançado: a validação do tamanho do arquivo é flexibilizada para modelos personalizados.</string>
+    <string name="custom_local_model_url_not_set">Não configurado</string>
+    <string name="custom_local_model_url_set">Endereço personalizado definido</string>
+    <string name="custom_local_model_url_invalid">O endereço precisa começar com http:// ou https://</string>
+</resources>
