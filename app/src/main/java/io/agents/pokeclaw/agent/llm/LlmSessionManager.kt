@@ -23,7 +23,8 @@ import io.agents.pokeclaw.utils.XLog
 object LlmSessionManager {
 
     private const val TAG = "LlmSessionManager"
-    private const val DEFAULT_LOCAL_SYSTEM_PROMPT = "You are a helpful assistant. Answer concisely."
+    private const val DEFAULT_LOCAL_SYSTEM_PROMPT =
+        """You are a helpful assistant. Answer concisely in Brazilian Portuguese (pt-BR) by default. If the user explicitly requests another language, follow that request."""
 
     /**
      * Create a Cloud LLM ChatModel using the user's current config.
