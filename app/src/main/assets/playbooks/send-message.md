@@ -8,13 +8,15 @@ triggers:
   - "message"
   - "text"
   - "enviar"
+  - "envie"
+  - "envia"
   - "mande"
+  - "mandem"
   - "mandar"
   - "diga"
   - "responder"
   - "responda"
-  - "mensagem"
-  - "texto"
+  - "avise"
 ---
 
 Quando o usuário quiser enviar uma mensagem para outra pessoa:
