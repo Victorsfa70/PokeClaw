@@ -96,8 +96,8 @@
             android:noHistory="true"
             android:theme="@style/Theme.Transparent">
             <intent-filter>
-                <action android:name="io.agents.pokeclaw.RUN_TASK" />
-                <action android:name="io.agents.pokeclaw.RUN_CHAT" />
+                <action android:name="io.github.victorsfa70.pokeclawbr.RUN_TASK" />
+                <action android:name="io.github.victorsfa70.pokeclawbr.RUN_CHAT" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
@@ -106,7 +106,7 @@
             android:name=".debug.DebugTaskReceiver"
             android:exported="true">
             <intent-filter>
-                <action android:name="io.agents.pokeclaw.DEBUG_TASK" />
+                <action android:name="io.github.victorsfa70.pokeclawbr.DEBUG_TASK" />
             </intent-filter>
         </receiver>
 
@@ -114,8 +114,8 @@
             android:name=".automation.ExternalAutomationReceiver"
             android:exported="true">
             <intent-filter>
-                <action android:name="io.agents.pokeclaw.RUN_TASK" />
-                <action android:name="io.agents.pokeclaw.RUN_CHAT" />
+                <action android:name="io.github.victorsfa70.pokeclawbr.RUN_TASK" />
+                <action android:name="io.github.victorsfa70.pokeclawbr.RUN_CHAT" />
             </intent-filter>
         </receiver>
 
@@ -179,7 +179,7 @@
             android:name=".debug.TaskTriggerReceiver"
             android:exported="true">
             <intent-filter>
-                <action android:name="io.agents.pokeclaw.TASK" />
+                <action android:name="io.github.victorsfa70.pokeclawbr.TASK" />
             </intent-filter>
         </receiver>
 
