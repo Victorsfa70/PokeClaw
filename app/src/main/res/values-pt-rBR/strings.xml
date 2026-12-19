@@ -310,4 +310,14 @@
     <string name="floating_tap_to_stop">Toque para parar</string>
     <string name="floating_step_status">Etapa %1$d | %2$s | %3$s</string>
     <string name="floating_step_only">Etapa %1$d</string>
+    <string name="llm_download_model_below">Baixe um modelo abaixo</string>
+    <string name="llm_status_ready">● Pronto</string>
+    <string name="llm_status_missing">● Arquivo ausente</string>
+    <string name="llm_on_device">No dispositivo</string>
+    <string name="llm_status_connected">● Conectado</string>
+    <string name="llm_no_default_cloud_model">Nenhum modelo padrão na nuvem</string>
+    <string name="llm_active_label">✓ Ativo</string>
+    <string name="llm_default_label">✓ Padrão</string>
+    <string name="llm_use_label">Usar</string>
+    <string name="llm_provider_cloud">Nuvem</string>
 </resources>
