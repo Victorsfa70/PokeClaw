@@ -119,6 +119,7 @@ class ComposeChatActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        ClawApplication.instance.ensureDefaultAppLanguage()
         _modelStatus.value = getString(R.string.chat_no_model_loaded)
         androidx.core.view.WindowCompat.setDecorFitsSystemWindows(window, false)
 
