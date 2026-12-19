@@ -4,13 +4,15 @@
 package io.agents.pokeclaw.ui.chat
 
 import io.agents.pokeclaw.AppCapabilityCoordinator
+import io.agents.pokeclaw.ClawApplication
+import io.agents.pokeclaw.R
 import io.agents.pokeclaw.ServiceBindingState
 import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.widget.Toast
-import androidx.activity.ComponentActivity
+import androidx.appcompat.app.AppCompatActivity
 import androidx.activity.compose.setContent
 import androidx.compose.runtime.*
 import androidx.compose.runtime.collectAsState
@@ -32,7 +34,7 @@ import java.util.concurrent.Executors
  * Chat runtime ownership lives in [ChatSessionController].
  * This activity keeps lifecycle wiring, task flows, and sidebar/history UI state.
  */
-class ComposeChatActivity : ComponentActivity() {
+class ComposeChatActivity : AppCompatActivity() {
 
     companion object {
         private const val TAG = "ComposeChatActivity"
@@ -45,7 +47,7 @@ class ComposeChatActivity : ComponentActivity() {
 
     // Compose state — observed by ChatScreen
     private val _messages = mutableStateListOf<ChatMessage>()
-    private val _modelStatus = mutableStateOf("No model loaded")
+    private val _modelStatus = mutableStateOf("")
     private val _isLocalModelActive = mutableStateOf(ModelConfigRepository.isLocalActive())
     private val _needsPermission = mutableStateOf(false)
     private val _isAwaitingReply = mutableStateOf(false)
@@ -118,6 +120,8 @@ class ComposeChatActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        ClawApplication.instance.ensureDefaultAppLanguage()
+        _modelStatus.value = getString(R.string.chat_no_model_loaded)
         androidx.core.view.WindowCompat.setDecorFitsSystemWindows(window, false)
 
         // Hide floating circle only when no task is running
@@ -165,7 +169,7 @@ class ComposeChatActivity : ComponentActivity() {
                 onOpenSettings = { startActivity(Intent(this, SettingsActivity::class.java)) },
                 onOpenModels = { startActivity(Intent(this, LlmConfigActivity::class.java)) },
                 onFixPermissions = { startActivity(Intent(this, SettingsActivity::class.java)) },
-                onAttach = { Toast.makeText(this, "Image upload coming soon", Toast.LENGTH_SHORT).show() },
+                onAttach = { Toast.makeText(this, R.string.chat_image_upload_coming_soon, Toast.LENGTH_SHORT).show() },
                 conversations = _conversations.toList(),
                 onSelectConversation = { loadConversation(it) },
                 onDeleteConversation = { conv ->

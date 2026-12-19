@@ -1,25 +1,31 @@
 ---
 id: open_and_search
-name: Open App and Search
+name: Abrir aplicativo e pesquisar
 triggers:
   - "search"
   - "find"
   - "look up"
   - "look for"
+  - "pesquisar"
+  - "pesquise"
+  - "buscar"
+  - "procure"
+  - "encontrar"
+  - "localizar"
 ---
 
-When the user wants to search for something in an app:
+Quando o usuário quiser pesquisar algo dentro de um aplicativo:
 
-1. **open_app** → call open_app(package_name="[app]") to open the app FIRST. Do NOT skip this step.
-2. **get_screen_info** → see what's on screen after the app opens
-3. **find_and_tap** → call find_and_tap(text="Search") to tap the search bar or icon
-4. **input_text** → call input_text(text="[search query]") to type the query
-5. **system_key** → call system_key(key="enter") to submit the search
-6. **get_screen_info** → read the results
-7. **finish** → call finish(summary="[describe what you found]")
+1. **open_app** → chame `open_app(package_name="[app]")` para abrir o aplicativo PRIMEIRO. NÃO pule esta etapa.
+2. **get_screen_info** → veja o que aparece na tela depois que o aplicativo abrir.
+3. **find_and_tap** → chame `find_and_tap(text="Search")` para tocar na barra ou no ícone de pesquisa.
+4. **input_text** → chame `input_text(text="[consulta]")` para digitar o que será pesquisado.
+5. **system_key** → chame `system_key(key="enter")` para iniciar a pesquisa.
+6. **get_screen_info** → leia os resultados.
+7. **finish** → chame `finish(summary="[descreva o que encontrou]")`.
 
-If the user says "search [app] for [query]":
-- app = the app name (YouTube, Chrome, Play Store, etc.)
-- query = what to search for
+Se o usuário disser "pesquise [app] por [consulta]":
+- app = nome do aplicativo (YouTube, Chrome, Play Store etc.)
+- consulta = o que deve ser pesquisado.
 
-IMPORTANT: Always open the app FIRST (step 1). Never type into the current screen without opening the target app.
+IMPORTANTE: Sempre abra o aplicativo PRIMEIRO (etapa 1). Nunca digite na tela atual sem abrir o aplicativo desejado.

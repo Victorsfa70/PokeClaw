@@ -258,7 +258,7 @@ object FloatingCircleManager {
             currentTokenState = tokenState
             val view = EasyFloat.getFloatView(FLOAT_TAG) ?: return@runOnUiThread
             val tvStatus = view.findViewById<TextView>(R.id.tvTokenStatus) ?: return@runOnUiThread
-            tvStatus.text = "Step $step | $formattedTokens | $formattedCost"
+            tvStatus.text = view.context.getString(R.string.floating_step_status, step, formattedTokens, formattedCost)
 
             // Update pill color based on token state
             val cardRunning = view.findViewById<androidx.cardview.widget.CardView>(R.id.cardRunning) ?: return@runOnUiThread
@@ -356,7 +356,7 @@ object FloatingCircleManager {
                 cardRunning?.visibility = View.VISIBLE
                 // Update token status text
                 val tvStatus = view.findViewById<TextView>(R.id.tvTokenStatus)
-                tvStatus?.text = "Step ${currentRound}"
+                tvStatus?.text = view.context.getString(R.string.floating_step_only, currentRound)
             }
             State.SUCCESS -> {
                 cancelNotifyCollapse()

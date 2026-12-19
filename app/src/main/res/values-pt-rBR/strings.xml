@@ -1,0 +1,393 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PokeClaw BR</string>
+
+    <!-- Comum -->
+    <string name="common_confirm">OK</string>
+    <string name="common_cancel">Cancelar</string>
+    <string name="common_close">Fechar</string>
+    <string name="common_save">Salvar</string>
+    <string name="common_agree">Concordar</string>
+    <string name="common_bound">Conectado</string>
+    <string name="common_unbound">Desconectado</string>
+    <string name="common_unconfigured">Não configurado</string>
+    <string name="common_unbound_success">Desconectado</string>
+    <string name="channel_discord">Discord</string>
+    <string name="channel_telegram">Telegram</string>
+    <string name="channel_wechat">WeChat</string>
+    <string name="common_load_failed">Falha ao carregar: %s</string>
+
+    <string name="app_slogan">Agentes de IA que fazem as coisas acontecerem</string>
+
+    <!-- Guia -->
+    <string name="guide_page_title">Configuração de permissões</string>
+    <string name="guide_page_subtitle">Ative as permissões a seguir para que o aplicativo funcione corretamente</string>
+    <string name="guide_skip">Pular</string>
+    <string name="guide_start">Começar</string>
+    <string name="guide_title_accessibility">Serviço de acessibilidade</string>
+    <string name="guide_desc_accessibility">Permite que o PokeClaw leia a tela e toque nos botões por você. Toque para ativar.</string>
+    <string name="guide_title_notification">Notificações de tarefas</string>
+    <string name="guide_desc_notification">Permite que o PokeClaw mostre o progresso enquanto uma tarefa ou monitoramento estiver ativo. Toque para ativar.</string>
+    <string name="guide_title_overlay">Sobreposição do sistema</string>
+    <string name="guide_desc_overlay">Exibe um painel flutuante de status enquanto as tarefas são executadas. Toque para ativar.</string>
+    <string name="guide_title_battery">Exceção de otimização de bateria</string>
+    <string name="guide_desc_battery">Impede que o sistema encerre o PokeClaw. Toque para permitir.</string>
+    <string name="guide_title_storage">Acesso a arquivos</string>
+    <string name="guide_desc_storage">Permite que o PokeClaw leia e grave arquivos no dispositivo. Toque para ativar.</string>
+
+    <!-- Tela inicial -->
+    <string name="home_need_notification_permission">A permissão de notificações é necessária</string>
+    <string name="home_enable_accessibility">Ative o serviço de acessibilidade do PokeClaw</string>
+    <string name="home_accessibility_enabled">Serviço de acessibilidade ativado</string>
+    <string name="home_notification_enabled">Notificações de tarefas ativadas</string>
+    <string name="home_overlay_enabled">Permissão de sobreposição ativada</string>
+    <string name="home_battery_ignored">Otimização de bateria desativada para este app</string>
+    <string name="home_permission_enabled">Ativada</string>
+    <string name="home_card_accessibility_title">Serviço de acessibilidade</string>
+    <string name="home_card_accessibility_subtitle">Para controlar o celular automaticamente</string>
+    <string name="home_card_notification_title">Notificações de tarefas</string>
+    <string name="home_card_notification_subtitle">Somente durante tarefas ou monitoramento</string>
+    <string name="home_card_system_window_title">Janela do sistema</string>
+    <string name="home_card_system_window_subtitle">Painel flutuante sobre outros aplicativos</string>
+    <string name="home_card_battery_title">Exceção de otimização de bateria</string>
+    <string name="home_card_battery_subtitle">Evita que o app seja encerrado em segundo plano</string>
+    <string name="home_card_storage_title">Acesso a arquivos</string>
+    <string name="home_card_storage_subtitle">Ler e gravar arquivos do dispositivo</string>
+    <string name="home_storage_enabled">Permissão de acesso a arquivos concedida</string>
+    <string name="home_enable_storage">Permita o acesso a todos os arquivos</string>
+    <string name="home_cancel_task">Parar tarefa atual</string>
+    <string name="home_cancel_task_success">Tarefa da IA interrompida</string>
+    <string name="home_no_task_running">Nenhuma tarefa em execução</string>
+
+    <!-- Configurações -->
+    <string name="settings_title">Configurações</string>
+    <string name="settings_group_channel">Canais</string>
+    <string name="settings_group_model">Modelo de IA</string>
+
+    <!-- Desconectar -->
+    <string name="unbind_title">Desconectar</string>
+    <string name="unbind_message">Desconectar %1$s? Você não receberá mais mensagens pelo %2$s.</string>
+    <string name="unbind_action">Desconectar</string>
+
+    <!-- Configuração de canais -->
+    <string name="channel_config_discord_title">Configuração do Discord</string>
+    <string name="channel_config_discord_tip">Informe o token do bot (em Discord Developer Portal → página Bot). A opção Message Content Intent precisa estar ativada.</string>
+    <string name="channel_config_discord_hint1">Informe o token do bot</string>
+    <string name="channel_config_telegram_title">Configuração do Telegram</string>
+    <string name="channel_config_telegram_tip">Informe o token do bot (crie um bot pelo @BotFather no Telegram para obter o token)</string>
+    <string name="channel_config_telegram_hint1">Informe o token do bot</string>
+    <string name="channel_config_wechat_title">Configuração do WeChat</string>
+    <string name="channel_config_wechat_tip">Leia o QR Code com o WeChat para autorizar o bot. O token e o endereço da API serão salvos automaticamente após a confirmação.</string>
+    <string name="channel_config_wechat_btn_scan">Obter QR Code</string>
+    <string name="channel_config_wechat_scanning">Aguardando leitura…</string>
+    <string name="channel_config_wechat_confirmed">Autorização confirmada</string>
+    <string name="wechat_qr_failed">Não foi possível obter o QR Code do WeChat</string>
+    <string name="wechat_unsupported_media">Mensagem do tipo %s recebida. Esse tipo ainda não é compatível. Envie um comando de texto.</string>
+    <string name="wechat_media_image">imagem</string>
+    <string name="wechat_media_video">vídeo</string>
+    <string name="wechat_media_file">arquivo</string>
+    <string name="wechat_media_voice">áudio</string>
+    <string name="wechat_media_unknown">mídia</string>
+    <string name="channel_config_saved">Configuração salva</string>
+    <string name="channel_config_lan_hint">💡 Ative \"Configuração pela rede local\" nas Configurações para configurar pelo navegador</string>
+    <string name="channel_config_lan_hint_running">💡 Abra %s no navegador para configurar</string>
+    <string name="channel_config_lan_copied">Endereço copiado</string>
+
+    <!-- Configuração do modelo de linguagem -->
+    <string name="llm_config_title">Configuração do modelo de IA</string>
+    <string name="llm_config_tip">Informe a chave de API, o endereço base e o nome do modelo. Os dados são armazenados somente no dispositivo.</string>
+    <string name="llm_config_api_key">Chave de API</string>
+    <string name="llm_config_api_key_hint">Ex.: sk-xxx (OpenAI) ou a chave do seu provedor</string>
+    <string name="llm_config_base_url">Endereço base</string>
+    <string name="llm_config_base_url_hint">Ex.: https://api.openai.com/v1 (deixe vazio para usar o endereço padrão da OpenAI)</string>
+    <string name="llm_config_model_name">Nome do modelo</string>
+    <string name="llm_config_model_name_hint">Ex.: gpt-4o, gpt-4o-mini, claude-3-5-sonnet</string>
+    <string name="llm_config_saved">Configuração do modelo de IA salva</string>
+    <string name="llm_config_api_key_required">Informe a chave de API</string>
+    <string name="menu_llm_config">Configuração do modelo de IA</string>
+
+    <!-- Menu de configurações -->
+    <string name="menu_discord">Discord</string>
+    <string name="menu_telegram">Telegram</string>
+    <string name="menu_wechat">WeChat</string>
+    <string name="menu_lan_config">Configuração pela rede local</string>
+    <string name="lan_config_stopped">Desativada</string>
+    <string name="lan_config_no_wifi">Conecte-se a uma rede Wi-Fi primeiro</string>
+
+    <!-- Protocolo -->
+    <string name="protocol_agree_title">Diretrizes de privacidade</string>
+    <string name="protocol_alert_title">Termos e privacidade</string>
+    <string name="protocol_disagree">Não concordo</string>
+    <string name="protocol_agree_continue">Concordar e continuar</string>
+
+    <!-- Janela flutuante -->
+    <string name="floating_ai_label">IA</string>
+    <string name="floating_task_received">Recebido: \"%s\"</string>
+
+    <!-- Notificação do serviço em primeiro plano -->
+    <string name="notification_channel_name">Status do PokeClaw</string>
+    <string name="notification_channel_description">Mostra o status e as estatísticas de execução do PokeClaw</string>
+    <string name="notification_content_title">PokeClaw · Tarefa em andamento</string>
+    <string name="notification_content_text">Executando tarefa...</string>
+
+    <!-- Mensagens dos canais -->
+    <string name="channel_msg_task_cancelled">Tarefa cancelada manualmente</string>
+    <string name="channel_msg_service_not_ready">O serviço ainda não está pronto. Tente novamente mais tarde.</string>
+    <string name="channel_msg_tool_success">Concluído</string>
+    <string name="channel_msg_tool_failure">Falhou</string>
+    <string name="channel_msg_tool_execution">[%1$s]: %2$s</string>
+    <string name="channel_msg_task_error">Erro: %s</string>
+    <string name="channel_msg_no_accessibility">Permissão de acessibilidade ausente. Não é possível executar a tarefa.</string>
+    <string name="channel_msg_task_in_progress">Já existe uma tarefa em execução. Aguarde.</string>
+    <string name="channel_msg_system_dialog_blocked">Uma janela do sistema pode estar bloqueando a tela. Verifique e resolva isso manualmente antes de tentar novamente.</string>
+
+    <!-- Acessibilidade -->
+    <string name="cd_back_button">Voltar</string>
+    <string name="cd_settings">Configurações</string>
+    <string name="cd_clear_input">Limpar campo</string>
+    <string name="cd_checkbox">Alternar caixa de seleção</string>
+    <string name="cd_selected">Selecionado</string>
+    <string name="cd_task_success">Tarefa concluída</string>
+    <string name="cd_task_error">Falha na tarefa</string>
+    <string name="cd_channel_logo">Logotipo do canal</string>
+    <string name="cd_app_logo">Logotipo do aplicativo</string>
+    <string name="cd_floating_idle">PokeClaw — toque para abrir</string>
+    <string name="cd_qr_code">QR Code</string>
+    <string name="cd_toggle_password">Mostrar ou ocultar senha</string>
+    <string name="cd_copy">Copiar</string>
+    <string name="cd_arrow_right">Mais opções</string>
+    <string name="cd_empty_state">Nenhum dado</string>
+    <string name="cd_error_state">Falha ao carregar</string>
+
+    <!-- Agente -->
+    <string name="agent_accessibility_not_enabled">O serviço de acessibilidade não está ativado</string>
+    <string name="agent_task_cancelled">Tarefa cancelada</string>
+    <string name="agent_task_completed">Tarefa concluída</string>
+    <string name="agent_task_cancel">Tarefa cancelada</string>
+    <string name="agent_api_call_failed">Falha ao chamar o serviço de IA: %s</string>
+    <string name="agent_max_iterations">O limite máximo de etapas (%d) foi atingido sem concluir a tarefa</string>
+
+    <!-- Ferramenta de arquivos -->
+    <string name="tool_no_storage_permission">Sem permissão para ler ou gravar arquivos</string>
+    <string name="tool_file_not_found">Arquivo não encontrado: %s</string>
+    <string name="tool_not_a_file">O caminho não corresponde a um arquivo: %s</string>
+    <string name="tool_no_task_channel">Nenhum canal de tarefa ativo</string>
+    <string name="tool_file_sent">Arquivo enviado: %s</string>
+    <string name="tool_file_send_failed">Falha ao enviar o arquivo: %s</string>
+
+    <!-- Nomes das ferramentas -->
+    <string name="tool_name_screenshot">Capturar tela</string>
+    <string name="tool_name_send_file">Enviar arquivo</string>
+    <string name="tool_name_wait">Aguardar</string>
+    <string name="tool_name_get_screen_info">Obter informações da tela</string>
+    <string name="tool_name_finish">Concluir tarefa</string>
+    <string name="tool_name_open_app">Abrir aplicativo</string>
+    <string name="tool_name_get_installed_apps">Listar aplicativos instalados</string>
+    <string name="tool_name_system_key">Tecla do sistema</string>
+    <string name="tool_name_tap">Tocar</string>
+    <string name="tool_name_swipe">Deslizar</string>
+    <string name="tool_name_input_text">Digitar texto</string>
+    <string name="tool_name_find_node_info">Localizar elemento</string>
+    <string name="tool_name_long_press">Toque longo</string>
+    <string name="tool_name_repeat_actions">Repetir ações</string>
+    <string name="tool_name_volume_up">Aumentar volume</string>
+    <string name="tool_name_volume_down">Diminuir volume</string>
+    <string name="tool_name_dpad_up">Direcional para cima</string>
+    <string name="tool_name_dpad_down">Direcional para baixo</string>
+    <string name="tool_name_dpad_left">Direcional para a esquerda</string>
+    <string name="tool_name_dpad_right">Direcional para a direita</string>
+    <string name="tool_name_dpad_center">Centro do direcional</string>
+    <string name="tool_name_press_menu">Menu</string>
+    <string name="tool_name_press_power">Ligar/desligar</string>
+    <string name="tool_name_search_app">Pesquisar aplicativo</string>
+    <string name="tool_name_clipboard">Área de transferência</string>
+    <string name="tool_name_scroll_to_find">Rolar para localizar</string>
+
+    <!-- Diálogo de entrada -->
+    <string name="input_dialog_need_more">Digite pelo menos %d caracteres</string>
+    <string name="input_dialog_need_less">Digite no máximo %d caracteres</string>
+    <string name="input_dialog_no_zero">Informe um valor diferente de zero</string>
+
+    <!-- Entrada por voz -->
+    <string name="voice_input_button_cd">Entrada por voz</string>
+    <string name="voice_input_prompt">Pode falar…</string>
+    <string name="voice_input_unavailable">O reconhecimento de voz não está disponível neste dispositivo</string>
+    <string name="voice_input_error">Falha no reconhecimento de voz. Tente novamente.</string>
+
+    <!-- Instruções globais -->
+    <string name="global_prompt_title">Instruções gerais</string>
+    <string name="global_prompt_dialog_title">Editar instruções gerais</string>
+    <string name="global_prompt_hint">Instruções aplicadas a todas as conversas. Deixe vazio para desativar.</string>
+    <string name="global_prompt_not_set">Não configuradas</string>
+    <string name="global_prompt_set_status">Configuradas (%d caracteres)</string>
+
+    <!-- Endereço personalizado do modelo local -->
+    <string name="custom_local_model_url_title">Endereço personalizado do modelo local</string>
+    <string name="custom_local_model_url_dialog_title">Endereço para baixar o modelo personalizado</string>
+    <string name="custom_local_model_url_hint">https://… endereço direto para baixar um arquivo .litertlm. Avançado: a validação do tamanho do arquivo é flexibilizada para modelos personalizados.</string>
+    <string name="custom_local_model_url_not_set">Não configurado</string>
+    <string name="custom_local_model_url_set">Endereço personalizado definido</string>
+    <string name="custom_local_model_url_invalid">O endereço precisa começar com http:// ou https://</string>
+    <string name="ui_enabled">Ativado</string>
+    <string name="ui_disabled">Desativado</string>
+    <string name="ui_unrestricted">Sem restrições</string>
+    <string name="ui_restricted">Restrito</string>
+    <string name="ui_connected">Conectado</string>
+    <string name="ui_not_connected">Não conectado</string>
+    <string name="ui_coming_soon">Em breve</string>
+    <string name="ui_save">Salvar</string>
+    <string name="ui_cancel">Cancelar</string>
+    <string name="settings_permissions">Permissões</string>
+    <string name="settings_appearance">Aparência</string>
+    <string name="settings_theme">Tema</string>
+    <string name="settings_tools">Ferramentas</string>
+    <string name="settings_manage_tools">Gerenciar ferramentas</string>
+    <string name="settings_tools_enabled_count">%1$d ferramentas ativadas</string>
+    <string name="settings_tools_enabled_message">%1$d ferramentas ativadas. O gerenciamento estará disponível em breve.</string>
+    <string name="settings_remote_control">Controle remoto</string>
+    <string name="settings_external_automation">Automação externa</string>
+    <string name="settings_about">Sobre</string>
+    <string name="settings_report_bug">Relatar um problema</string>
+    <string name="settings_share_debug_report">Compartilhar relatório de diagnóstico</string>
+    <string name="settings_github_zip">GitHub + ZIP</string>
+    <string name="settings_zip_logs_state">Logs + estado em ZIP</string>
+    <string name="settings_external_automation_disabled">Automação externa desativada</string>
+    <string name="settings_external_automation_enabled">Automação externa ativada</string>
+    <string name="settings_enable_external_automation_title">Ativar automação externa?</string>
+    <string name="settings_enable_external_automation_message">Isso permite que aplicativos confiáveis, como Tasker, MacroDroid ou ADB, iniciem tarefas do PokeClaw por intents explícitas do Android. Mantenha desativado, a menos que você controle a automação que fará a chamada.</string>
+    <string name="settings_enable">Ativar</string>
+    <string name="settings_failed_debug_report">Falha ao criar o relatório de diagnóstico</string>
+    <string name="settings_no_app_github">Nenhum aplicativo disponível para abrir o GitHub</string>
+    <string name="settings_no_app_share_report">Nenhum aplicativo disponível para compartilhar o relatório</string>
+    <string name="settings_task_budget">Limite da tarefa</string>
+    <string name="settings_blank_no_cost_cap">Em branco = sem limite de custo</string>
+    <string name="settings_budget_summary">Limite: %1$s</string>
+    <string name="settings_prepare_bug_report">Preparando relatório de erro…</string>
+    <string name="settings_attach_report">Anexe %1$s à solicitação do GitHub depois que a página abrir</string>
+    <string name="llm_models">Modelos</string>
+    <string name="llm_active_model">Modelo ativo</string>
+    <string name="llm_no_model">Nenhum modelo</string>
+    <string name="llm_tap_to_download_model">Toque para baixar um modelo</string>
+    <string name="llm_status_not_configured">● Não configurado</string>
+    <string name="llm_default_models">Modelos padrão</string>
+    <string name="llm_default_local_model">Modelo local padrão</string>
+    <string name="llm_not_set">Não definido</string>
+    <string name="llm_choose_local_model_below">Escolha um modelo local abaixo</string>
+    <string name="llm_default_cloud_model">Modelo na nuvem padrão</string>
+    <string name="llm_configure_cloud_model_below">Configure um modelo na nuvem abaixo</string>
+    <string name="llm_available_models">Modelos disponíveis</string>
+    <string name="llm_cloud">IA na nuvem</string>
+    <string name="llm_api_key">Chave de API</string>
+    <string name="llm_clear">Limpar</string>
+    <string name="llm_base_url">URL base</string>
+    <string name="llm_model_name">Nome do modelo</string>
+    <string name="llm_test">Testar</string>
+    <string name="llm_save_activate">Salvar e ativar</string>
+    <string name="llm_compatible_with">Compatível com: OpenRouter, Groq, Together AI, Ollama e qualquer serviço compatível com a API da OpenAI</string>
+    <string name="llm_set_default_local">Modelo local padrão definido: %1$s</string>
+    <string name="llm_model_file_not_found">Arquivo do modelo não encontrado</string>
+    <string name="llm_needs_ram">Requer %1$d GB ou mais de RAM</string>
+    <string name="llm_deleted">Modelo %1$s excluído</string>
+    <string name="llm_download">↓ Baixar</string>
+    <string name="llm_already_downloading">O download já está em andamento</string>
+    <string name="llm_downloading">Baixando...</string>
+    <string name="llm_downloaded">Download concluído!</string>
+    <string name="llm_api_key_cleared">Chave de API apagada</string>
+    <string name="llm_enter_api_key_first">Insira a chave de API primeiro</string>
+    <string name="llm_testing">Testando...</string>
+    <string name="llm_ready_to_save">✓ Pronto para salvar</string>
+    <string name="llm_api_key_too_short">A chave de API é muito curta</string>
+    <string name="llm_no_model_selected">Nenhum modelo selecionado</string>
+    <string name="llm_enter_api_key">Insira a chave de API</string>
+    <string name="llm_select_model">Selecione um modelo</string>
+    <string name="llm_saved_cloud_default">Modelo padrão na nuvem salvo: %1$s</string>
+    <string name="theme_dark_themes">Temas escuros</string>
+    <string name="theme_light_themes">Temas claros</string>
+    <string name="theme_current_default">Atual: Abyss Dark</string>
+    <string name="theme_current_format">Atual: %1$s</string>
+    <string name="theme_appearance">Aparência</string>
+    <string name="floating_step_default">Etapa 1</string>
+    <string name="floating_tap_to_stop">Toque para parar</string>
+    <string name="floating_step_status">Etapa %1$d | %2$s | %3$s</string>
+    <string name="floating_step_only">Etapa %1$d</string>
+    <string name="llm_download_model_below">Baixe um modelo abaixo</string>
+    <string name="llm_status_ready">● Pronto</string>
+    <string name="llm_status_missing">● Arquivo ausente</string>
+    <string name="llm_on_device">No dispositivo</string>
+    <string name="llm_status_connected">● Conectado</string>
+    <string name="llm_no_default_cloud_model">Nenhum modelo padrão na nuvem</string>
+    <string name="llm_active_label">✓ Ativo</string>
+    <string name="llm_default_label">✓ Padrão</string>
+    <string name="llm_use_label">Usar</string>
+    <string name="llm_provider_cloud">Nuvem</string>
+    <string name="chat_no_api_key">Nenhuma chave de API configurada</string>
+    <string name="chat_configure_api_key">Configurar chave de API...</string>
+    <string name="chat_no_local_model">Nenhum modelo local baixado</string>
+    <string name="chat_download_models">Baixar modelos...</string>
+    <string name="chat_rename">Renomear</string>
+    <string name="chat_delete">Excluir</string>
+    <string name="chat_cancel">Cancelar</string>
+    <string name="chat_delete_conversation_title">Excluir conversa?</string>
+    <string name="chat_rename_conversation_title">Renomear conversa</string>
+    <string name="chat_save">Salvar</string>
+    <string name="chat_new">Nova conversa</string>
+    <string name="chat_recent">Recentes</string>
+    <string name="chat_no_conversations">Ainda não há conversas</string>
+    <string name="chat_rename_content_description">Renomear conversa</string>
+    <string name="chat_settings">Configurações</string>
+    <string name="chat_experimental_workflows">Experimental: mais fluxos de trabalho em breve</string>
+    <string name="chat_monitor_messages">Monitorar mensagens</string>
+    <string name="chat_auto_reply_background">Responder automaticamente às mensagens de alguém em segundo plano</string>
+    <string name="chat_send_message">Enviar mensagem</string>
+    <string name="chat_send_message_description">Enviar uma mensagem para alguém por qualquer aplicativo de mensagens</string>
+    <string name="chat_send_message_smart_llm">Com um modelo de IA melhor, basta digitar:</string>
+    <string name="chat_send_message_example">\"mande oi para minha mãe pelo WhatsApp\"</string>
+    <string name="chat_send_prefix">Enviar </string>
+    <string name="chat_message_placeholder">mensagem</string>
+    <string name="chat_to_prefix">para </string>
+    <string name="chat_name_placeholder">nome</string>
+    <string name="chat_on_prefix"> no </string>
+    <string name="chat_send">Enviar</string>
+    <string name="chat_monitoring_single">Monitorando: %1$s</string>
+    <string name="chat_monitoring_count">%1$d monitoramentos</string>
+    <string name="chat_stop">Parar</string>
+    <string name="chat_stop_all">Parar tudo</string>
+    <string name="channel_config_bot_token">Token do bot</string>
+    <string name="chat_image_upload_coming_soon">O envio de imagens estará disponível em breve</string>
+    <string name="chat_menu_cd">Menu</string>
+    <string name="chat_settings_cd">Configurações</string>
+    <string name="chat_switch_model_cd">Trocar modelo</string>
+    <string name="chat_toggle_cd">Alternar</string>
+    <string name="chat_example_contact">Ex.: Mãe, +55 11 99999-9999</string>
+    <string name="settings_telegram_bot">Bot do Telegram</string>
+    <string name="settings_web_dashboard">Painel web</string>
+    <string name="settings_built_by">Desenvolvido por</string>
+    <string name="chat_no_model_loaded">Nenhum modelo carregado</string>
+    <string name="settings_notification_access">Acesso às notificações</string>
+    <string name="settings_bug_report_ready">Relatório de erro pronto</string>
+    <string name="settings_bug_report_ready_message">%1$s está pronto.\n\nAbra uma solicitação no GitHub para relatar o erro.\nSe o navegador ou o aplicativo do GitHub dificultar o envio do anexo, toque em Compartilhar ZIP e envie o relatório manualmente.</string>
+    <string name="settings_open_github_issue">Abrir solicitação no GitHub</string>
+    <string name="settings_share_zip">Compartilhar ZIP</string>
+    <string name="settings_share_bug_report_zip">Compartilhar ZIP do relatório de erro</string>
+    <string name="settings_bug_report_subject">Relatório de erro do PokeClaw BR %1$s</string>
+    <string name="settings_bug_report_body">Anexe este ZIP à sua solicitação no GitHub:\nhttps://github.com/agents-io/PokeClaw/issues/new</string>
+    <string name="settings_prepare_debug_report">Preparando relatório de diagnóstico…</string>
+    <string name="settings_max_tokens_per_task">Máximo de tokens por tarefa</string>
+    <string name="settings_unlimited">Ilimitado</string>
+    <string name="settings_max_cost_per_task_usd">Custo máximo por tarefa (USD)</string>
+    <string name="settings_debug_report_subject">Relatório de diagnóstico do PokeClaw BR %1$s</string>
+    <string name="settings_debug_report_body">Anexe este relatório de diagnóstico ao relatar um problema no PokeClaw BR.</string>
+    <string name="chat_quick_task_templates">Modelos de tarefas rápidas</string>
+    <string name="settings_language">Idioma</string>
+    <string name="settings_language_dialog_title">Idioma do aplicativo</string>
+    <string name="settings_language_pt_br">Português (Brasil)</string>
+    <string name="settings_language_en">Inglês</string>
+    <string name="settings_language_system">Idioma do sistema</string>
+    <string name="monitor_target_missing">Não consegui identificar quem devo monitorar. Exemplo: monitore minha mãe no WhatsApp.</string>
+    <string name="monitor_enable_permissions">Ative %1$s nas Configurações primeiro.</string>
+    <string name="monitor_missing_permissions">Faltam permissões necessárias para monitorar.</string>
+    <string name="monitor_setup">Configurando resposta automática para %1$s no %2$s...</string>
+    <string name="monitor_active">✓ Resposta automática ativada para %1$s.\nMonitoramento em segundo plano. Você pode parar quando quiser pela barra acima.</string>
+    <string name="monitor_local_mode_instruction">No modo local, o monitoramento é iniciado pelo cartão Segundo plano. Abra Segundo plano, escolha o aplicativo e o contato e toque em Iniciar monitoramento.</string>
+    <string name="monitor_status_active">✓ Resposta automática ativa para %1$s.\nMonitoramento em segundo plano. Pare pela barra acima.</string>
+</resources>

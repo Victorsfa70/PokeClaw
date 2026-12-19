@@ -423,7 +423,7 @@ private fun ChatTopBar(
             },
             navigationIcon = {
                 IconButton(onClick = onMenuClick) {
-                    Icon(Icons.Default.Menu, contentDescription = "Menu")
+                    Icon(Icons.Default.Menu, contentDescription = stringResource(R.string.chat_menu_cd))
                 }
             },
             actions = {
@@ -456,7 +456,7 @@ private fun ChatTopBar(
                     )
                 }
                 IconButton(onClick = onSettings) {
-                    Icon(Icons.Default.Settings, contentDescription = "Settings")
+                    Icon(Icons.Default.Settings, contentDescription = stringResource(R.string.chat_settings_cd))
                 }
             },
             colors = TopAppBarDefaults.topAppBarColors(
@@ -485,7 +485,7 @@ private fun ChatTopBar(
             Spacer(Modifier.width(4.dp))
             Icon(
                 Icons.Default.UnfoldMore,
-                contentDescription = "Switch model",
+                contentDescription = stringResource(R.string.chat_switch_model_cd),
                 tint = colors.textTertiary,
                 modifier = Modifier.size(12.dp),
             )
@@ -550,13 +550,13 @@ private fun ChatTopBar(
                     } else {
                         // No API key configured
                         DropdownMenuItem(
-                            text = { Text("No API key configured", fontSize = 13.sp, color = colors.textTertiary) },
+                            text = { Text(stringResource(R.string.chat_no_api_key), fontSize = 13.sp, color = colors.textTertiary) },
                             onClick = { showModelMenu = false; onSettings() },
                         )
                     }
                     HorizontalDivider()
                     DropdownMenuItem(
-                        text = { Text("Configure API key...", fontSize = 13.sp, color = colors.accent) },
+                        text = { Text(stringResource(R.string.chat_configure_api_key), fontSize = 13.sp, color = colors.accent) },
                         onClick = { showModelMenu = false; onSettings() },
                     )
                 } else {
@@ -568,7 +568,7 @@ private fun ChatTopBar(
                         DropdownMenuItem(
                             text = {
                                 Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Text("$localName (On-device)", fontSize = 13.sp,
+                                    Text("$localName (${stringResource(R.string.llm_on_device)})", fontSize = 13.sp,
                                         fontWeight = if (isLocalModel) FontWeight.Bold else FontWeight.Normal)
                                     if (isLocalModel) {
                                         Spacer(Modifier.width(6.dp))
@@ -583,13 +583,13 @@ private fun ChatTopBar(
                         )
                     } else {
                         DropdownMenuItem(
-                            text = { Text("No local model downloaded", fontSize = 13.sp, color = colors.textTertiary) },
+                            text = { Text(stringResource(R.string.chat_no_local_model), fontSize = 13.sp, color = colors.textTertiary) },
                             onClick = { showModelMenu = false; onSettings() },
                         )
                     }
                     HorizontalDivider()
                     DropdownMenuItem(
-                        text = { Text("Download models...", fontSize = 13.sp, color = colors.accent) },
+                        text = { Text(stringResource(R.string.chat_download_models), fontSize = 13.sp, color = colors.accent) },
                         onClick = { showModelMenu = false; onSettings() },
                     )
                 }
@@ -1459,13 +1459,13 @@ private fun QuickTasksPanel(
         ) {
             Icon(
                 if (expanded) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown,
-                contentDescription = "Toggle",
+                contentDescription = stringResource(R.string.chat_toggle_cd),
                 tint = colors.accent,
                 modifier = Modifier.size(12.dp),
             )
             Spacer(Modifier.width(6.dp))
             Text(
-                "Quick Task Templates",
+                stringResource(R.string.chat_quick_task_templates),
                 fontSize = 11.sp,
                 fontWeight = FontWeight.Medium,
                 color = colors.accent,
@@ -1473,7 +1473,7 @@ private fun QuickTasksPanel(
             Spacer(Modifier.width(6.dp))
             Icon(
                 if (expanded) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown,
-                contentDescription = "Toggle",
+                contentDescription = stringResource(R.string.chat_toggle_cd),
                 tint = colors.accent,
                 modifier = Modifier.size(12.dp),
             )
@@ -1620,7 +1620,7 @@ private fun SidebarContent(
                         Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                             Icon(Icons.Default.Edit, contentDescription = null, tint = colors.textPrimary, modifier = Modifier.size(20.dp))
                             Spacer(Modifier.width(12.dp))
-                            Text("Rename", color = colors.textPrimary)
+                            Text(stringResource(R.string.chat_rename), color = colors.textPrimary)
                         }
                     }
                     TextButton(
@@ -1633,14 +1633,14 @@ private fun SidebarContent(
                         Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                             Icon(Icons.Default.Delete, contentDescription = null, tint = Color(0xFFF87171), modifier = Modifier.size(20.dp))
                             Spacer(Modifier.width(12.dp))
-                            Text("Delete", color = Color(0xFFF87171))
+                            Text(stringResource(R.string.chat_delete), color = Color(0xFFF87171))
                         }
                     }
                 }
             },
             confirmButton = {},
             dismissButton = {
-                TextButton(onClick = { actionTarget = null }) { Text("Cancel", color = colors.textSecondary) }
+                TextButton(onClick = { actionTarget = null }) { Text(stringResource(R.string.chat_cancel), color = colors.textSecondary) }
             },
             containerColor = colors.surface,
         )
@@ -1650,16 +1650,16 @@ private fun SidebarContent(
     if (deleteTarget != null) {
         AlertDialog(
             onDismissRequest = { deleteTarget = null },
-            title = { Text("Delete conversation?", color = colors.textPrimary) },
+            title = { Text(stringResource(R.string.chat_delete_conversation_title), color = colors.textPrimary) },
             text = { Text(deleteTarget!!.title, color = colors.textSecondary, maxLines = 2, overflow = TextOverflow.Ellipsis) },
             confirmButton = {
                 TextButton(onClick = {
                     onDeleteConversation(deleteTarget!!)
                     deleteTarget = null
-                }) { Text("Delete", color = Color(0xFFF87171)) }
+                }) { Text(stringResource(R.string.chat_delete), color = Color(0xFFF87171)) }
             },
             dismissButton = {
-                TextButton(onClick = { deleteTarget = null }) { Text("Cancel", color = colors.textSecondary) }
+                TextButton(onClick = { deleteTarget = null }) { Text(stringResource(R.string.chat_cancel), color = colors.textSecondary) }
             },
             containerColor = colors.surface,
         )
@@ -1669,7 +1669,7 @@ private fun SidebarContent(
     if (renameTarget != null) {
         AlertDialog(
             onDismissRequest = { renameTarget = null },
-            title = { Text("Rename conversation", color = colors.textPrimary) },
+            title = { Text(stringResource(R.string.chat_rename_conversation_title), color = colors.textPrimary) },
             text = {
                 androidx.compose.material3.OutlinedTextField(
                     value = renameText,
@@ -1692,10 +1692,10 @@ private fun SidebarContent(
                         onRenameConversation(renameTarget!!, newName)
                     }
                     renameTarget = null
-                }) { Text("Save", color = colors.accent) }
+                }) { Text(stringResource(R.string.chat_save), color = colors.accent) }
             },
             dismissButton = {
-                TextButton(onClick = { renameTarget = null }) { Text("Cancel", color = colors.textSecondary) }
+                TextButton(onClick = { renameTarget = null }) { Text(stringResource(R.string.chat_cancel), color = colors.textSecondary) }
             },
             containerColor = colors.surface,
         )
@@ -1737,7 +1737,7 @@ private fun SidebarContent(
         ) {
             Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(8.dp))
-            Text("New Chat")
+            Text(stringResource(R.string.chat_new))
         }
 
         Spacer(Modifier.height(12.dp))
@@ -1746,7 +1746,7 @@ private fun SidebarContent(
 
         // Recent label
         Text(
-            "Recent",
+            stringResource(R.string.chat_recent),
             fontSize = 12.sp,
             fontWeight = FontWeight.Bold,
             color = colors.textTertiary,
@@ -1758,7 +1758,7 @@ private fun SidebarContent(
             if (conversations.isEmpty()) {
                 item {
                     Text(
-                        "No conversations yet",
+                        stringResource(R.string.chat_no_conversations),
                         fontSize = 13.sp,
                         color = colors.textTertiary,
                         modifier = Modifier.padding(horizontal = 20.dp, vertical = 10.dp),
@@ -1791,7 +1791,7 @@ private fun SidebarContent(
                     )
                     Icon(
                         Icons.Default.Edit,
-                        contentDescription = "Rename conversation",
+                        contentDescription = stringResource(R.string.chat_rename_content_description),
                         tint = colors.textTertiary,
                         modifier = Modifier
                             .padding(end = 12.dp)
@@ -1820,7 +1820,7 @@ private fun SidebarContent(
             ) {
                 Icon(Icons.Outlined.Settings, contentDescription = null, tint = colors.textSecondary, modifier = Modifier.size(20.dp))
                 Spacer(Modifier.width(12.dp))
-                Text("Settings", color = colors.textSecondary)
+                Text(stringResource(R.string.chat_settings), color = colors.textSecondary)
             }
         }
         TextButton(
@@ -1835,7 +1835,7 @@ private fun SidebarContent(
             ) {
                 Icon(Icons.Outlined.SmartToy, contentDescription = null, tint = colors.textSecondary, modifier = Modifier.size(20.dp))
                 Spacer(Modifier.width(12.dp))
-                Text("Models", color = colors.textSecondary)
+                Text(stringResource(R.string.llm_models), color = colors.textSecondary)
             }
         }
 
@@ -1890,7 +1890,7 @@ private fun TaskSkillsPanel(
                 modifier = Modifier.padding(top = 4.dp, bottom = 4.dp),
             ) {
                 Text(
-                    "Experimental — more workflows coming soon",
+                    stringResource(R.string.chat_experimental_workflows),
                     fontSize = 11.sp,
                     color = colors.accent,
                     modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
@@ -1902,8 +1902,8 @@ private fun TaskSkillsPanel(
         item {
             SkillCard(
                 icon = Icons.Outlined.Visibility,
-                title = "Monitor Messages",
-                description = "Auto-reply to someone's messages in background",
+                title = stringResource(R.string.chat_monitor_messages),
+                description = stringResource(R.string.chat_auto_reply_background),
                 onClick = onMonitorClick,
                 isActivating = activatingSkill == "monitor",
                 isActive = monitorActive,
@@ -1915,8 +1915,8 @@ private fun TaskSkillsPanel(
         item {
             SkillCard(
                 icon = Icons.Outlined.Send,
-                title = "Send Message",
-                description = "Send a message to someone via any messaging app",
+                title = stringResource(R.string.chat_send_message),
+                description = stringResource(R.string.chat_send_message_description),
                 onClick = onSendClick,
                 colors = colors,
             )
@@ -1945,7 +1945,7 @@ private fun TaskSkillsPanel(
             item {
                 Spacer(Modifier.height(8.dp))
                 Text(
-                    "Recent",
+                    stringResource(R.string.chat_recent),
                     fontSize = 13.sp,
                     fontWeight = FontWeight.Bold,
                     color = colors.textTertiary,
@@ -2141,7 +2141,7 @@ private fun MonitorDialog(
                                 .padding(horizontal = 10.dp, vertical = 8.dp),
                             ) {
                                 if (contact.isEmpty()) {
-                                    Text("e.g. Mom, +1 555 123 4567", fontSize = 12.sp, color = colors.textTertiary)
+                                    Text(stringResource(R.string.chat_example_contact), fontSize = 12.sp, color = colors.textTertiary)
                                 }
                                 innerTextField()
                             }
@@ -2279,13 +2279,13 @@ private fun SendMessageDialog(
         onDismissRequest = onDismiss,
         containerColor = colors.surface,
         title = {
-            Text("Send Message", fontSize = 18.sp, fontWeight = FontWeight.Bold, color = colors.textPrimary)
+            Text(stringResource(R.string.chat_send_message), fontSize = 18.sp, fontWeight = FontWeight.Bold, color = colors.textPrimary)
         },
         text = {
             Column {
-                Text("With a smarter LLM, you can just type:", fontSize = 11.sp, color = colors.textTertiary)
+                Text(stringResource(R.string.chat_send_message_smart_llm), fontSize = 11.sp, color = colors.textTertiary)
                 Spacer(Modifier.height(2.dp))
-                Text("\"send hi to Mom on WhatsApp\"", fontSize = 11.sp, color = colors.accent.copy(alpha = 0.7f))
+                Text(stringResource(R.string.chat_send_message_example), fontSize = 11.sp, color = colors.accent.copy(alpha = 0.7f))
                 Spacer(Modifier.height(16.dp))
 
                 // Fill-in-the-blank: "Send [___] to [___] on [WhatsApp ▾]"
@@ -2293,12 +2293,12 @@ private fun SendMessageDialog(
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier.fillMaxWidth(),
                 ) {
-                    Text("Send ", fontSize = 15.sp, color = colors.textPrimary)
+                    Text(stringResource(R.string.chat_send_prefix), fontSize = 15.sp, color = colors.textPrimary)
                     Text("\"", fontSize = 15.sp, color = colors.textTertiary)
                     OutlinedTextField(
                         value = message,
                         onValueChange = { message = it },
-                        placeholder = { Text("message", color = colors.textTertiary, fontSize = 14.sp) },
+                        placeholder = { Text(stringResource(R.string.chat_message_placeholder), color = colors.textTertiary, fontSize = 14.sp) },
                         modifier = Modifier.weight(1f).heightIn(min = 40.dp),
                         shape = RoundedCornerShape(8.dp),
                         singleLine = true,
@@ -2318,11 +2318,11 @@ private fun SendMessageDialog(
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier.fillMaxWidth(),
                 ) {
-                    Text("to ", fontSize = 15.sp, color = colors.textPrimary)
+                    Text(stringResource(R.string.chat_to_prefix), fontSize = 15.sp, color = colors.textPrimary)
                     OutlinedTextField(
                         value = contact,
                         onValueChange = { contact = it },
-                        placeholder = { Text("name", color = colors.textTertiary, fontSize = 14.sp) },
+                        placeholder = { Text(stringResource(R.string.chat_name_placeholder), color = colors.textTertiary, fontSize = 14.sp) },
                         modifier = Modifier.weight(1f).heightIn(min = 40.dp),
                         shape = RoundedCornerShape(8.dp),
                         singleLine = true,
@@ -2335,7 +2335,7 @@ private fun SendMessageDialog(
                             unfocusedTextColor = colors.textPrimary,
                         ),
                     )
-                    Text(" on ", fontSize = 15.sp, color = colors.textPrimary)
+                    Text(stringResource(R.string.chat_on_prefix), fontSize = 15.sp, color = colors.textPrimary)
                     Box {
                         Surface(
                             onClick = { appMenuExpanded = true },
@@ -2373,12 +2373,12 @@ private fun SendMessageDialog(
                 colors = ButtonDefaults.buttonColors(containerColor = colors.accent),
                 shape = RoundedCornerShape(10.dp),
             ) {
-                Text("Send")
+                Text(stringResource(R.string.chat_send))
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Cancel", color = colors.textSecondary)
+                Text(stringResource(R.string.chat_cancel), color = colors.textSecondary)
             }
         },
     )
@@ -2419,7 +2419,7 @@ private fun ActiveTaskBar(
                 )
                 Spacer(Modifier.width(10.dp))
                 Text(
-                    text = if (tasks.size == 1) "Monitoring: ${tasks[0]}" else "${tasks.size} monitoring",
+                    text = if (tasks.size == 1) stringResource(R.string.chat_monitoring_single, tasks[0]) else stringResource(R.string.chat_monitoring_count, tasks.size),
                     color = colors.textPrimary,
                     fontSize = 13.sp,
                     maxLines = 1,
@@ -2460,7 +2460,7 @@ private fun ActiveTaskBar(
                         modifier = Modifier.weight(1f),
                     )
                     Text(
-                        text = "Stop",
+                        text = stringResource(R.string.chat_stop),
                         color = androidx.compose.ui.graphics.Color(0xFFF44336),
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Medium,
@@ -2478,7 +2478,7 @@ private fun ActiveTaskBar(
                     horizontalArrangement = Arrangement.End,
                 ) {
                     Text(
-                        text = "Stop All",
+                        text = stringResource(R.string.chat_stop_all),
                         color = androidx.compose.ui.graphics.Color(0xFFF44336),
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Medium,

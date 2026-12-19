@@ -335,8 +335,8 @@ Verified on a Pixel 8 Pro on 2026-04-30:
 - MacroDroid macro trigger: `Shortcut Launched`
 - MacroDroid action: `Send Intent`
 - Intent target: `Activity`
-- Intent action: `io.agents.pokeclaw.RUN_TASK`
-- Package: `io.agents.pokeclaw`
+- Intent action: `io.github.victorsfa70.pokeclawbr.RUN_TASK`
+- Package: `io.github.victorsfa70.pokeclawbr`
 - Class: `io.agents.pokeclaw.automation.ExternalAutomationActivity`
 - Extra: `task = how much battery left`
 - Result: MacroDroid launched PokeClaw's automation activity, PokeClaw accepted it, executed the deterministic battery tool, and returned a live battery result in the PokeClaw chatroom.
@@ -348,8 +348,8 @@ MacroDroid setup:
 3. Add any trigger you want. For a simple smoke test, use `User Input -> Shortcut Launched`.
 4. Add action `Device Actions -> Send Intent`.
 5. Set `Target` to `Activity`.
-6. Set `Action` to `io.agents.pokeclaw.RUN_TASK`.
-7. Set `Package` to `io.agents.pokeclaw`.
+6. Set `Action` to `io.github.victorsfa70.pokeclawbr.RUN_TASK`.
+7. Set `Package` to `io.github.victorsfa70.pokeclawbr`.
 8. Set `Class` to `io.agents.pokeclaw.automation.ExternalAutomationActivity`.
 9. Set `Extra 1` name to `task`.
 10. Set `Extra 1` value to the task text, for example `how much battery left`.
@@ -359,7 +359,7 @@ Expected result: PokeClaw opens, records the task in the chatroom, runs the task
 
 For chat instead of task mode, use:
 
-- Intent action: `io.agents.pokeclaw.RUN_CHAT`
+- Intent action: `io.github.victorsfa70.pokeclawbr.RUN_CHAT`
 - Extra name: `chat`
 - Extra value: the chat message
 
@@ -369,8 +369,8 @@ Task example:
 
 ```bash
 adb shell am broadcast \
-  -a io.agents.pokeclaw.RUN_TASK \
-  -p io.agents.pokeclaw \
+  -a io.github.victorsfa70.pokeclawbr.RUN_TASK \
+  -p io.github.victorsfa70.pokeclawbr \
   --es task "Summarize my notifications and tell me what is urgent"
 ```
 
@@ -378,8 +378,8 @@ Chat example:
 
 ```bash
 adb shell am broadcast \
-  -a io.agents.pokeclaw.RUN_CHAT \
-  -p io.agents.pokeclaw \
+  -a io.github.victorsfa70.pokeclawbr.RUN_CHAT \
+  -p io.github.victorsfa70.pokeclawbr \
   --es chat "What can you see on my phone right now?"
 ```
 

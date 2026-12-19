@@ -1,26 +1,30 @@
 ---
 id: open_and_navigate
-name: Open App and Do Something
+name: Abrir aplicativo e executar uma ação
 triggers:
   - "open"
   - "go to"
   - "check"
   - "navigate"
+  - "abrir"
+  - "abra"
+  - "ir para"
+  - "navegar"
 ---
 
-When the user wants to open an app and do something inside it:
+Quando o usuário quiser abrir um aplicativo e fazer algo dentro dele:
 
-1. **open_app** → call open_app(package_name="[app]") to open the app FIRST
-2. **get_screen_info** → see what's on screen
-3. Do what the user asked (tap, scroll, read, etc.) using the appropriate tool
-4. **finish** → call finish(summary="[what you found or did]")
+1. **open_app** → chame `open_app(package_name="[app]")` para abrir o aplicativo PRIMEIRO.
+2. **get_screen_info** → veja o que aparece na tela.
+3. Faça o que o usuário pediu (tocar, rolar, ler etc.) usando a ferramenta apropriada.
+4. **finish** → chame `finish(summary="[o que você encontrou ou fez]")`.
 
-Common app mappings:
-- "email" or "gmail" → open_app(package_name="com.google.android.gm")
-- "youtube" → open_app(package_name="com.google.android.youtube")
-- "chrome" or "browser" → open_app(package_name="com.android.chrome")
-- "camera" → open_app(package_name="com.android.camera2")
-- "settings" → open_app(package_name="com.android.settings")
-- For any other app → call get_installed_apps(keyword="[app name]") first to find the package name
+Mapeamentos comuns de aplicativos:
+- "e-mail" ou "gmail" → `open_app(package_name="com.google.android.gm")`
+- "youtube" → `open_app(package_name="com.google.android.youtube")`
+- "chrome" ou "navegador" → `open_app(package_name="com.android.chrome")`
+- "câmera" → `open_app(package_name="com.android.camera2")`
+- "configurações" ou "configuração" → `open_app(package_name="com.android.settings")`
+- Para qualquer outro aplicativo → chame `get_installed_apps(keyword="[nome do app]")` primeiro para encontrar o nome do pacote.
 
-IMPORTANT: Always open the app FIRST. Never act on the current screen if the user wants you in a different app.
+IMPORTANTE: Sempre abra o aplicativo PRIMEIRO. Nunca aja na tela atual se o usuário quer que você entre em outro aplicativo.

@@ -472,6 +472,11 @@ class DefaultAgentService : AgentService {
             append(emailComposeGuard.buildPromptSection())
             append(directDeviceDataGuard.buildPromptSection())
             append(buildDeviceContext())
+            append("\n\n## Idioma de resposta\n")
+            append("Responda sempre em português brasileiro (pt-BR), com linguagem natural e clara. ")
+            append("Mantenha nomes de ferramentas, parâmetros, identificadores, códigos e textos literais da interface exatamente como aparecem quando necessário para executar ações. ")
+            append("Se o usuário pedir explicitamente outro idioma, responda nesse idioma apenas para aquela solicitação. ")
+            append("Não traduza comandos técnicos que precisem ser usados literalmente.\n")
         }
 
         val messages = mutableListOf<ChatMessage>()
@@ -511,7 +516,17 @@ class DefaultAgentService : AgentService {
             lowerPrompt.contains("check ") || lowerPrompt.contains("compose ") ||
             lowerPrompt.contains("find ") || lowerPrompt.contains("screen") ||
             lowerPrompt.contains("notification") || lowerPrompt.contains("read my") ||
-            lowerPrompt.contains("call ") || lowerPrompt.contains("dial ")
+            lowerPrompt.contains("call ") || lowerPrompt.contains("dial ") ||
+            lowerPrompt.contains("abrir ") || lowerPrompt.contains("abra ") || lowerPrompt.contains("abre ") ||
+            lowerPrompt.contains("enviar ") || lowerPrompt.contains("envie ") || lowerPrompt.contains("manda ") ||
+            lowerPrompt.contains("mande ") || lowerPrompt.contains("pesquisar ") || lowerPrompt.contains("pesquise ") ||
+            lowerPrompt.contains("buscar ") || lowerPrompt.contains("procure ") || lowerPrompt.contains("toque ") ||
+            lowerPrompt.contains("tocar ") || lowerPrompt.contains("clique ") || lowerPrompt.contains("clicar ") ||
+            lowerPrompt.contains("instale ") || lowerPrompt.contains("reproduza ") || lowerPrompt.contains("reproduzir ") ||
+            lowerPrompt.contains("vá para ") || lowerPrompt.contains("va para ") || lowerPrompt.contains("ir para ") ||
+            lowerPrompt.contains("feche ") || lowerPrompt.contains("fechar ") || lowerPrompt.contains("deslize ") ||
+            lowerPrompt.contains("role ") || lowerPrompt.contains("rolar ") || lowerPrompt.contains("ligue ") ||
+            lowerPrompt.contains("ligar ") || lowerPrompt.contains("chame ") || lowerPrompt.contains("chamar ")
 
         val enrichedPrompt = if (looksLikeTask) {
             try {

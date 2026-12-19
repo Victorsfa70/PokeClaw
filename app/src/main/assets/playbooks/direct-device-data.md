@@ -1,33 +1,48 @@
 ---
 id: direct_device_data
-name: Direct Device Data
+name: Dados diretos do dispositivo
 triggers:
   - "clipboard"
   - "notification"
   - "notifs"
   - "battery"
   - "wifi"
+  - "wi-fi"
   - "bluetooth"
   - "storage"
   - "what apps do i have"
   - "installed apps"
   - "on my screen"
+  - "área de transferência"
+  - "o que copiei"
+  - "o que está copiado"
+  - "notificação"
+  - "notificações"
+  - "bateria"
+  - "armazenamento"
+  - "espaço livre"
+  - "quanto espaço"
+  - "quais aplicativos tenho"
+  - "apps instalados"
+  - "aplicativos instalados"
+  - "meus aplicativos"
+  - "na minha tela"
 ---
 
-When the user asks about data that already exists on their phone, use direct tools first.
+Quando o usuário perguntar sobre dados que já existem no celular, use primeiro as ferramentas diretas.
 
-Examples:
-- clipboard → `clipboard(action="get")`
-- notifications → `get_notifications()`
-- battery / wifi / bluetooth / storage / Android version → `get_device_info(category="...")`
-- installed apps → `get_installed_apps()`
-- current screen → `get_screen_info()`
+Exemplos:
+- área de transferência → `clipboard(action="get")`
+- notificações → `get_notifications()`
+- bateria / Wi-Fi / Bluetooth / armazenamento / versão do Android → `get_device_info(category="...")`
+- aplicativos instalados → `get_installed_apps()`
+- tela atual → `get_screen_info()`
 
-Rules:
-1. Do NOT answer as if you are a generic chatbot without device access.
-2. Do NOT say you cannot access the user's phone data when a matching tool exists.
-3. Call the direct tool first.
-4. Then explain the result in plain language.
-5. If the tool says the data is empty or unavailable, report that truthfully.
-6. Empty clipboard, no notifications, or missing device data are still valid answers. Do not call them failures unless the tool itself truly failed.
-7. For requests like "Read my clipboard and explain what it says", "Check my notifications", or "How much battery do I have left?", use the direct tool immediately before you answer.
+Regras:
+1. NÃO responda como se fosse um chatbot genérico sem acesso ao dispositivo.
+2. NÃO diga que não consegue acessar os dados do celular quando existe uma ferramenta correspondente.
+3. Chame primeiro a ferramenta direta.
+4. Depois explique o resultado em linguagem simples.
+5. Se a ferramenta informar que os dados estão vazios ou indisponíveis, diga isso com honestidade.
+6. Área de transferência vazia, ausência de notificações ou dados ausentes do dispositivo ainda são respostas válidas. Não trate isso como falha, a menos que a própria ferramenta tenha falhado.
+7. Em pedidos como "Leia minha área de transferência e explique o conteúdo", "Confira minhas notificações" ou "Quanta bateria ainda tenho?", use a ferramenta direta imediatamente, antes de responder.
