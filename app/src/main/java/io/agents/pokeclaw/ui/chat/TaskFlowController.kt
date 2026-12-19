@@ -246,7 +246,7 @@ class TaskFlowController(
     fun startMonitor(target: MonitorTargetSpec, typedInput: String? = null) {
         val trimmedLabel = target.label.trim()
         if (trimmedLabel.isEmpty()) {
-            addSystem("Could not figure out who to monitor. Try: \"Monitor Mom on WhatsApp\"")
+            addSystem(activity.getString(R.string.monitor_target_missing))
             return
         }
 
