@@ -46,7 +46,7 @@ class ComposeChatActivity : ComponentActivity() {
 
     // Compose state — observed by ChatScreen
     private val _messages = mutableStateListOf<ChatMessage>()
-    private val _modelStatus = mutableStateOf("No model loaded")
+    private val _modelStatus = mutableStateOf("")
     private val _isLocalModelActive = mutableStateOf(ModelConfigRepository.isLocalActive())
     private val _needsPermission = mutableStateOf(false)
     private val _isAwaitingReply = mutableStateOf(false)
@@ -119,6 +119,7 @@ class ComposeChatActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        _modelStatus.value = getString(R.string.chat_no_model_loaded)
         androidx.core.view.WindowCompat.setDecorFitsSystemWindows(window, false)
 
         // Hide floating circle only when no task is running
