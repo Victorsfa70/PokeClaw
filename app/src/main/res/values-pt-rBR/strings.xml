@@ -383,4 +383,9 @@
     <string name="settings_language_pt_br">Português (Brasil)</string>
     <string name="settings_language_en">Inglês</string>
     <string name="settings_language_system">Idioma do sistema</string>
+    <string name="monitor_target_missing">Não consegui identificar quem devo monitorar. Exemplo: "monitore minha mãe no WhatsApp".</string>
+    <string name="monitor_enable_permissions">Ative %1$s nas Configurações primeiro.</string>
+    <string name="monitor_missing_permissions">Faltam permissões necessárias para monitorar.</string>
+    <string name="monitor_setup">Configurando resposta automática para %1$s no %2$s...</string>
+    <string name="monitor_active">✓ Resposta automática ativada para %1$s.\nMonitoramento em segundo plano. Você pode parar quando quiser pela barra acima.</string>
 </resources>
