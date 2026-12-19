@@ -582,9 +582,9 @@ class SettingsActivity : BaseActivity() {
         ) { report ->
             shareReportFile(
                 report = report,
-                chooserTitle = "Share debug report",
-                subject = "PokeClaw debug report ${io.agents.pokeclaw.BuildConfig.VERSION_NAME}",
-                body = "Attach this debug report when reporting a PokeClaw issue."
+                chooserTitle = getString(R.string.settings_share_debug_report),
+                subject = getString(R.string.settings_debug_report_subject, io.agents.pokeclaw.BuildConfig.VERSION_NAME),
+                body = getString(R.string.settings_debug_report_body)
             )
         }
     }
