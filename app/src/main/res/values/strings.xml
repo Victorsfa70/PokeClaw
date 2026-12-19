@@ -377,4 +377,9 @@
     <string name="settings_debug_report_subject">PokeClaw BR debug report %1$s</string>
     <string name="settings_debug_report_body">Attach this debug report when reporting a PokeClaw BR issue.</string>
     <string name="chat_quick_task_templates">Quick Task Templates</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_language_dialog_title">App language</string>
+    <string name="settings_language_pt_br">Português (Brasil)</string>
+    <string name="settings_language_en">English</string>
+    <string name="settings_language_system">System default</string>
 </resources>
