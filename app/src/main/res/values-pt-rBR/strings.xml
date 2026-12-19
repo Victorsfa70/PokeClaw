@@ -341,7 +341,7 @@
     <string name="chat_send_message">Enviar mensagem</string>
     <string name="chat_send_message_description">Enviar uma mensagem para alguém por qualquer aplicativo de mensagens</string>
     <string name="chat_send_message_smart_llm">Com um modelo de IA melhor, basta digitar:</string>
-    <string name="chat_send_message_example">"mande oi para minha mãe pelo WhatsApp"</string>
+    <string name="chat_send_message_example">\"mande oi para minha mãe pelo WhatsApp\"</string>
     <string name="chat_send_prefix">Enviar </string>
     <string name="chat_message_placeholder">mensagem</string>
     <string name="chat_to_prefix">para </string>
