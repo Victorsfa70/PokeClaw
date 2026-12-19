@@ -1465,7 +1465,7 @@ private fun QuickTasksPanel(
             )
             Spacer(Modifier.width(6.dp))
             Text(
-                "Quick Task Templates",
+                stringResource(R.string.chat_quick_task_templates),
                 fontSize = 11.sp,
                 fontWeight = FontWeight.Medium,
                 color = colors.accent,
@@ -1473,7 +1473,7 @@ private fun QuickTasksPanel(
             Spacer(Modifier.width(6.dp))
             Icon(
                 if (expanded) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown,
-                contentDescription = "Toggle",
+                contentDescription = stringResource(R.string.chat_toggle_cd),
                 tint = colors.accent,
                 modifier = Modifier.size(12.dp),
             )
